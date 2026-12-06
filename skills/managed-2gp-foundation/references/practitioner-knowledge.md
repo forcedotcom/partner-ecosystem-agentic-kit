@@ -155,7 +155,7 @@ The documented version format is:
 MAJOR.MINOR.PATCH.BUILD
 ```
 
-The CLI and Package Visualizer display it as:
+The CLI displays it as:
 
 ```text
 major.minor.patch-build
@@ -223,7 +223,7 @@ The Partner Community join topic recommends using a separate partner username ev
 3. Actual org lifecycle status and expiration evidence.
 4. PBO org ID and the authenticated Dev Hub alias used by the team.
 
-Do not infer that the org is Active merely because `TrialExpirationDate` is null. Package Visualizer makes that inference in its display; the advisor must inspect the actual status.
+Do not infer that the org is Active merely because `TrialExpirationDate` is null. A historical implementation made that inference; the advisor must inspect the actual status.
 
 ## Step 2 — Enable Dev Hub and Managed 2GP
 

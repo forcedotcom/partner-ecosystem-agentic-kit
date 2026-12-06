@@ -176,7 +176,7 @@ then defer to the ISV's chosen maintenance process.
 - **Stale template reference:** a consumer still uses a deleted, superseded, expired, unapproved, or wrong-release template ID. The advisor identifies the mismatch but lets the ISV choose how to maintain and distribute the replacement.
 - **Expiry unmanaged:** the TSO or resulting environment expires before a replacement or extension is ready.
 
-## Knowledge packet 4: Package Visualizer practitioner workflow
+## Knowledge packet 4: practitioner workflow
 
 ---
 
@@ -653,7 +653,7 @@ Use the TSO only to author and maintain the reusable provisioned experience. Pro
 
 ## 21. Learn | Demo and Dev Station
 
-Source: User-supplied partner guidance in `/Users/rnuguru/.codex/attachments/23391079-6d39-4ef2-8472-680a6a56b81f/pasted-text.txt`
+Source: User-supplied partner guidance.
 
 Audience stated in the source: Consulting Partners, ISV Partners, Cloud Resellers, and Managed Service Providers
 
@@ -724,4 +724,4 @@ Salesforce's ISV org recommendations explain that:
 
 ---
 
-## 22. Package Visualizer Practitioner Implementation
+## 22. Practitioner Implementation

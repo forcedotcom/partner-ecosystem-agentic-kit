@@ -61,7 +61,7 @@ The current packageable Agentforce topic explicitly lists:
 
 Packaged actions and topics must be in the Agentforce Asset Library.
 
-Package Visualizer's table also includes `AiAuthoringBundle` and `LightningTypeBundle`, labels `GenAiPlugin` as Subagents, and records Next Gen/Legacy Builder support. Those additional support claims are not established by the linked packageable-Agentforce topic. `AiAuthoringBundle` is documented as metadata available in API 65.0+, but metadata availability alone is not proof of managed-2GP packageability. The skill must check the current packageability source for each exact type.
+A practitioner implementation also listed `AiAuthoringBundle` and `LightningTypeBundle`, labeled `GenAiPlugin` as Subagents, and recorded Next Gen/Legacy Builder support. Those additional support claims are not established by the linked packageable-Agentforce topic. `AiAuthoringBundle` is documented as metadata available in API 65.0+, but metadata availability alone is not proof of managed-2GP packageability. The skill must check the current packageability source for each exact type.
 
 ### Data 360
 
@@ -70,7 +70,7 @@ Sources:
 - [Metadata Components for Data 360 Cheat Sheet](https://developer.salesforce.com/docs/data/data-cloud-dev/guide/component-cheatsheet.html)
 - [Workflow for Data 360 Second-Generation Managed Packages](https://developer.salesforce.com/docs/data/data-cloud-dev/guide/data-cloud-2gp-workflow.html)
 
-Package Visualizer preset:
+Illustrative practitioner preset (verify current support):
 
 ```json
 {
@@ -131,7 +131,7 @@ Sources:
 - [Workflow for Tableau Next Scratch Orgs](https://developer.salesforce.com/docs/analytics/tableau-next-isv-dev/guide/tn-scratch-org-workflow.html)
 - [Use CLI to Deploy Tableau Next Assets from Sandbox to Production](https://developer.salesforce.com/docs/analytics/tableau-next-isv-dev/guide/tn-deploy-assets-using-cli.html)
 
-Package Visualizer preset:
+Illustrative practitioner preset (verify current support):
 
 ```json
 {
