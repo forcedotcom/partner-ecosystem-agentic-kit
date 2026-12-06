@@ -78,11 +78,17 @@ The partner can point subscribers to Salesforce Setup or offer an optional,
 admin-initiated API Catalog workflow suited to their app. For example, a helper
 could show newly available actions alongside the current server configuration
 and let the admin choose what to add. For any approved API asset update,
-start with the current configuration and review the intended changes. The
-update replaces the full allowlist and requires an inactive server. Include
-every tool and prompt the admin wants to retain, then read back the result to
-verify the selected additions and preserved tool names, descriptions, and
-annotations. Recheck the relevant agent or client bindings after the change.
+read the current tools, prompts, and curated details and review the intended
+changes with the admin. Before submitting, re-read the configuration; if it
+changed, stop and refresh the proposed changes. Use a supported conditional
+update if the target API provides one. A re-read alone cannot prevent an edit
+between the check and the write; if no conditional update is available,
+coordinate an exclusive admin change window and communicate the remaining risk.
+
+The asset update replaces the full allowlist and requires an inactive server.
+Include every tool and prompt the admin wants to retain, then read back the
+result to verify the selected additions and preserved tool names, descriptions,
+and annotations. Recheck the relevant agent or client bindings after the change.
 [API Catalog Connect REST API example](https://developer.salesforce.com/docs/platform/api-catalog-connectapi/guide/create-custom-salesforce-mcp-servers.html)
 
 ## API Catalog sequence for initial setup
