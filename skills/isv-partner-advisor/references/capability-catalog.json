@@ -344,7 +344,7 @@
         },
         {
           "id": "headless-mcp-advisor",
-          "version": "1.0.2",
+          "version": "1.1.0",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -352,7 +352,7 @@
             "act"
           ],
           "maturity": "candidate-ready-for-testing",
-          "owns": "Headless Toolkit and MCP direction, hosted and external server selection, client surfaces, packaged tool assets, and HXL rendering decisions.",
+          "owns": "Headless Toolkit and MCP direction, hosted and external server selection, client surfaces, packaged tool assets, subscriber setup and registration patterns, and HXL rendering decisions.",
           "delegates_execution_to": [
             "forcedotcom/sf-skills"
           ]

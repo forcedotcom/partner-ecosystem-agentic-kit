@@ -2,7 +2,7 @@
 name: headless-mcp-advisor
 description: Advise Salesforce partners on Headless Toolkit and MCP client/server choices, managed-package boundaries, HXL output, and delivery to Agentforce, Slackbot, Claude, or ChatGPT. Use for architecture decisions or Salesforce DX assessments; route builds to global sf-skills.
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
   contract-schema: "1.0.0"
   role: "focused-advisor"
   primary-capability: "implementation-best-practices"
@@ -15,8 +15,16 @@ It is a tooling declaration, not execution permission; the active primary owns s
 
 # Headless MCP Advisor
 
-Enter through `isv-partner-advisor` → `implementation-best-practices`. Own the
-Headless and MCP architecture decision; coordinate with
+The shared entry path is `isv-partner-advisor` →
+`implementation-best-practices` → `headless-mcp-advisor`. If the user invokes
+this skill directly, keep their goal, supplied context, and requested mode.
+Default to Ask for guidance. Load `isv-partner-advisor` routing in the same
+session if it is missing, use its preflight, and reuse this skill as the
+loaded specialist. If shared routing is unavailable, give bounded Ask guidance
+and name the missing dependency.
+
+Use the same decision workflow and journey references from either entry path.
+Own the Headless and MCP architecture finding; coordinate with
 `agentforce-implementation-advisor` for Agentforce runtime behavior and
 `slack-implementation-advisor` for Slack integration. Route 2GP composition
 and package-version claims to `packageability-assessment` and
@@ -24,7 +32,8 @@ and package-version claims to `packageability-assessment` and
 limits to `platform-constraints`; and identity, permission, or data-exposure
 reviews to `security-readiness`. Start with `references/partner-journey.md` to
 choose, prove, and iterate the partner's solution. Read
-`references/decision-guide.md` for the client/server choices and
+`references/decision-guide.md` for the client/server choices,
+`references/journey-routing.md` for the setup paths by client and server, and
 `references/sfdx-assessment.md` when assessing a partner
 Salesforce DX project, `references/channel-rollout.md` for Slackbot, Claude,
 or ChatGPT delivery, and `references/source-refresh.md` before current platform
@@ -32,10 +41,11 @@ or packageability claims. Run `advisor-capability-preflight` first.
 
 ## Authority and evidence
 
-For an implementation-pattern decision, if `implementation-best-practices`
-has not been loaded as the active owner, invoke it before giving the final
-recommendation. If another capability requested only a supporting MCP finding,
-return that bounded finding to it instead; do not switch owners or recurse.
+The active capability owner synthesizes the final recommendation. For a direct
+Headless implementation decision, load `implementation-best-practices` as the
+owner if needed. If an active capability requested only a supporting MCP
+finding, return it to that capability without switching owners or reentering
+the router. Direct invocation grants the same authority as routed invocation.
 
 - **Ask:** advise from supplied context and packaged references only; label
   facts, practitioner knowledge, inference, recommendation, assumption, and
@@ -80,9 +90,31 @@ return that bounded finding to it instead; do not switch owners or recurse.
    tool.
    Separate 2GP package candidates from customer-owned setup and source-only
    examples; do not infer deployment from local files.
-5. For Salesforce hosted delivery, compare a standard server's existing tools
-   with a focused custom server. Choose the smallest tool set that meets the
-   persona's job. Evaluate supplied evidence of existing Apex, Agentforce agents, Flows, Prompt
+5. For Salesforce hosted delivery, use a standard server alone when it covers
+   the task. Consider a focused custom server for partner actions, or both
+   servers when the tasks need complementary tool sets and the client supports
+   both. Follow the [hosted server journey for Agentforce](references/journey-routing.md#salesforce-hosted-servers-for-agentforce)
+   when an Employee Agent uses either or both. For partner-packaged actions
+   that need a custom server, use the
+   [post-install provisioning guide](references/post-install-custom-mcp-server.md).
+   Establish which assets ship in the package, how the subscriber creates the
+   server, and who reviews, edits, and activates it in Salesforce Setup. For
+   [package upgrades](references/post-install-custom-mcp-server.md#package-upgrades-and-subscriber-choices),
+   distinguish new actions delivered by the partner from tools the subscriber
+   chooses to add to the existing server.
+   For repeatable onboarding with a known set of packaged actions, recommend
+   an administrator-initiated LWC backed by an Apex service that calls API
+   Catalog. Confirm the package boundary and obtain scoped approval before
+   any org changes.
+   When an Agentforce agent consumes a partner-hosted MCP server, use the
+   [external registration guide](references/external-mcp-agentforce-setup.md)
+   to compare a packaged registration, subscriber Setup, and an administrator
+   helper using API Catalog Connect REST. Route Slackbot connections through
+   the Slack setup path even when employees launch it in Lightning Experience.
+   For a partner-hosted server used by Slackbot, read the
+   [external Slackbot connection guide](references/slackbot-external-mcp.md).
+   Choose the smallest tool set that meets the persona's job. Evaluate supplied
+   evidence of existing Apex, Agentforce agents, Flows, Prompt
    Templates, Apex REST, `@AuraEnabled` methods, and API Catalog endpoints
    before proposing new Apex; inspect source only in Assess. Treat Apex Actions as a strong option for
    deterministic, multi-step business logic, not a universal default.
@@ -90,7 +122,10 @@ return that bounded finding to it instead; do not switch owners or recurse.
    input/output contract, namespace, permissions, and managed-package boundary.
    Do not apply `@JsonAccess` indiscriminately: check the selected Lightning
    type or serialization path and its current requirements. Distinguish the
-   packageable action from subscriber-owned server configuration.
+   packageable action from subscriber-owned server configuration. Verify the
+   installed, namespace-qualified action and its published MCP tool name as
+   separate identifiers. Establish package inclusion and subscriber installation
+   before treating the source action as available in the subscriber catalog.
 7. If rich output is required, select the HXL path for the actual surface and
    tool output. Confirm widget bundle, schema, Lightning type, and MCP server
    resource wiring before proposing deployment. HXL is optional and currently
@@ -120,6 +155,12 @@ its build instructions or create project-local copies.
 
 - Apex implementation: `platform-apex-generate`; Apex test authoring:
   `platform-apex-test-generate`.
+- External Client App configuration, when needed and approved:
+  `integration-connectivity-connected-app-configure`.
+- For an approved post-install helper, discover the current LWC, Apex, API,
+  and test skills needed by the selected implementation. Hand off the chosen
+  subscriber setup path and acceptance checks, including partial failure and
+  existing-server behavior, to the applicable installed `sf-skills`.
 - Standalone HXL widget: `platform-widget-generate`.
 - Apex-invocable-backed MCP tool output rendered as a widget:
   `platform-mcp-tool-widget-coordinate`.
@@ -132,8 +173,12 @@ test skills when the chosen path needs them. Pass the business task, selected
 path and reusable assets, input/output contract, identity and permissions,
 target client, package namespace, API context, approved targets, acceptance
 checks, customer setup owner, and actual approval scope. Request the changed
-artifacts and attempted validation results on return. If a suitable execution
-skill is unavailable, name the gap and give a bounded manual next step;
-do not invent a skill or treat installation approval as deployment authority.
-Check the selected skill's current minimum API version before handoff.
+artifacts and attempted validation results on return. For a packaged Apex MCP
+tool, request the package version, installed action identity, expected and
+observed tool schema, and attempted checks per endpoint. If a suitable
+execution skill is unavailable, mark that work not run, name the gap, and give
+a bounded manual step where one exists, such as subscriber Setup for server
+configuration once the action is installed. Check the selected skill and any
+delegated skill's current minimum API version before handoff. Installation
+approval grants no deployment authority.
 Never use an org/data MCP as a substitute for Salesforce documentation.

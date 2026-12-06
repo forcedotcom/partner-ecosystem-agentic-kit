@@ -10,7 +10,7 @@
   },
   "decision": {
     "owns": [
-      "Headless Toolkit and MCP direction, hosted and external server selection, client surfaces, packaged tool assets, and HXL rendering decisions."
+      "Headless Toolkit and MCP direction, hosted and external server selection, client surfaces, packaged tool assets, subscriber setup and registration patterns, and HXL rendering decisions."
     ],
     "excludes": [
       "Other capabilities' domain decisions and unapproved execution."
@@ -175,7 +175,7 @@
         "act"
       ],
       "requirement": "conditional",
-      "when": "The conversation enters through the shared advisor.",
+      "when": "The shared advisor routes the conversation or supplies routing context for a direct Headless invocation.",
       "missing_behavior": "Give bounded advice from available facts; identify missing routing context without claiming a full library validation."
     }
   ],
