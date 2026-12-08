@@ -8,6 +8,11 @@
 One advisor, with its complete supporting skill library. Choose your app;
 you do not need to assemble the individual advisors yourself.
 
+**Validation scope:** The ISV Partner Advisor skills are validated only in
+Claude Code and Codex. Other harnesses may be able to use the plugin or skill
+files, but their setup examples are compatibility guidance, not validated
+installation paths.
+
 [Claude Code](#claude-code) · [Codex](#codex) ·
 [Cursor / OpenCode](#cursor-and-opencode) · [ChatGPT](#chatgpt-and-other-chat-apps) ·
 [Verify installation](#verify-installation) · [Updates](#updates)
