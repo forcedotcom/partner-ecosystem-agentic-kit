@@ -2,7 +2,7 @@
 name: packaging-distribution
 description: Route and synthesize ISV decisions about packageability, managed 2GP, package architecture, versions, ancestry, promotion, migration, listings, distribution, and upgrades. Use when a partner asks whether or how a Salesforce solution should be packaged or distributed.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   contract-schema: "1.0.0"
   role: "capability-router"
   primary-capability: "packaging-distribution"
@@ -29,6 +29,12 @@ approved Salesforce skill libraries and Salesforce CLI workflows.
   touching an org.
 
 ## Focused routing
+
+When an ISV asks to package a new OAuth-enabled External Client App (ECA), read
+the [ECA packaging workflow](references/external-client-app-packaging.md).
+Confirm managed 2GP is the intended distribution model if the partner hasn't
+specified it. Keep packaging as the primary decision and consult
+`development-environment` for an unverified PBO or missing namespace setup.
 
 - Strategy and boundaries: `packaging-strategy`.
 - Repository packageability: `packageability-assessment`.

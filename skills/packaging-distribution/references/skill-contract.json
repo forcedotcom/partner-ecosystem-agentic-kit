@@ -10,7 +10,8 @@
   },
   "decision": {
     "owns": [
-      "Packaging, package lifecycle, upgrades, listings, and distribution strategy."
+      "Packaging, package lifecycle, upgrades, listings, and distribution strategy.",
+      "ISV External Client App (ECA) packaging from PBO Dev Hub through an installable managed 2GP beta."
     ],
     "excludes": [
       "Other capabilities' domain decisions and unapproved execution."
@@ -85,6 +86,11 @@
       "when": "Managed 1GP-to-2GP migration and wrong-Dev-Hub transfer decisions."
     },
     {
+      "target": "development-environment",
+      "kind": "consults",
+      "when": "The External Client App workflow needs PBO Dev Hub identification or namespace setup."
+    },
+    {
       "target": "platform-constraints",
       "kind": "consults",
       "when": "Limits, metadata support, scale, or platform supportability materially changes this decision."
@@ -101,6 +107,16 @@
     }
   ],
   "dependencies": [
+    {
+      "id": "forcedotcom/sf-skills",
+      "kind": "execution_library",
+      "modes": [
+        "act"
+      ],
+      "requirement": "conditional",
+      "when": "An approved External Client App build, deployment, or named metadata retrieval needs Salesforce execution skills.",
+      "missing_behavior": "Identify the missing execution skill and provide a bounded manual handoff. Report the operation as not run."
+    },
     {
       "id": "advisor-capability-preflight",
       "kind": "internal_skill",
