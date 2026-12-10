@@ -28,9 +28,12 @@ capability concise and route here only when this bounded decision is active.
 - Read `references/practitioner-knowledge.md` when the decision needs the
   supplied tribal process, failure modes, or decision rules.
 - Read `references/agent-script-packaging-pattern.md` whenever the partner is
-  packaging, distributing, installing, or upgrading an Agent Script agent.
+  packaging, distributing, installing, or upgrading an Agent Script agent or
+  planning delivery of a new Employee Agent.
   This focused practitioner pattern is required even when public documentation
   describes only the natively packageable Agentforce metadata types.
+- Read `references/employee-agent-distribution.md` for Employee Agent
+  distribution or when comparing an Agent Script agent with an agent template.
 - Read `references/source-refresh.md` before stating time-sensitive Salesforce
   limits, eligibility, packageability, CLI syntax, product enablement, or
   policy.
@@ -52,10 +55,19 @@ capability concise and route here only when this bounded decision is active.
 1. Choose agent, sub-agent, Apex, API, prompt, or MCP boundary.
    Route hosted/external MCP direction and HXL tool rendering to
    `headless-mcp-advisor`; retain Agentforce action and agent design here.
+   For a new Employee Agent, recommend next-generation Builder and Agent Script;
+   do not suggest a legacy-builder template route as an alternative.
+   Prefer packaged managed invocable Apex with local Agent Script action
+   definitions; do not recommend packaging `GenAiPlugin` or `GenAiFunction`
+   for this route. Verify namespace binding and subscriber-org execution.
+   Apply this scenario-specific recommendation over older general metadata
+   inventory in practitioner source extracts; packageability is not a mandate.
 2. Model state, duration, retries, and long-running work.
 3. Verify exact metadata packageability.
 4. If Agent Script is involved, separate the authored script from packageable
    dependencies and choose its carrier, customer-install, and upgrade pattern.
+   Distinguish creating an agent from a template from generating a packageable
+   template from that agent; verify the route for its authoring model.
 5. Confirm Agentforce scratch features and settings.
 6. Delegate execution to approved Agentforce skills or ADLC after approval.
 

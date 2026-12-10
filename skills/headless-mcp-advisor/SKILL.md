@@ -65,6 +65,9 @@ the router. Direct invocation grants the same authority as routed invocation.
    Compare viable native actions, direct APIs, standard/custom hosted MCP, and
    external MCP paths; do not require MCP or new Apex merely because either
    is available. Route unresolved product fit to `solution-discovery`.
+   For an Employee Agent that calls installed Apex as a local Agent Script
+   action, route agent authoring and binding to `agentforce-implementation-advisor`.
+   Assess MCP separately when a server or external client is part of the request.
 2. For an MCP path, map the actual client, server, backing capability, and
    direction of each call before applying the partner's MCP In/Out labels from
    `references/decision-guide.md`. Use MCP In or MCP Out only when Salesforce
