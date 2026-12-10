@@ -57,11 +57,10 @@ The current packageable Agentforce topic explicitly lists:
 - Agent Actions — `GenAiFunction`
 - Agent Topics — `GenAiPlugin`
 - Prompt Templates — `GenAiPromptTemplate`
-- Agent Templates — `BotTemplate`, `GenAiPlannerBundle`
 
 Packaged actions and topics must be in the Agentforce Asset Library.
 
-Package Visualizer's table also includes `AiAuthoringBundle` and `LightningTypeBundle`, labels `GenAiPlugin` as Subagents, and records Next Gen/Legacy Builder support. Those additional support claims are not established by the linked packageable-Agentforce topic. `AiAuthoringBundle` is documented as metadata available in API 65.0+, but metadata availability alone is not proof of managed-2GP packageability. The skill must check the current packageability source for each exact type.
+A practitioner implementation also listed `AiAuthoringBundle` and `LightningTypeBundle`, labeled `GenAiPlugin` as Subagents, and recorded Next Gen/Legacy Builder support. Those additional support claims are not established by the linked packageable-Agentforce topic. `AiAuthoringBundle` is documented as metadata available in API 65.0+, but metadata availability alone is not proof of managed-2GP packageability. The skill must check the current packageability source for each exact type.
 
 ### Data 360
 
@@ -71,9 +70,10 @@ Package Visualizer's table also includes `AiAuthoringBundle` and `LightningTypeB
 
 ## 23. Setup Assistant Linked-Source Deep Dive
 
-Full analysis: [Package Visualizer Setup Assistant — ISV Development Environment Deep Dive](setup-assistant-deep-dive.md)
+Provenance: The full ISV Development Environment Deep Dive is not included in
+the distributed skill. The reviewed source extract is retained below.
 
-Source type: Current official Salesforce/Slack sources linked from the Package Visualizer Setup Assistant, reconciled with the app implementation and confirmed practitioner rules
+Source type: Current official Salesforce/Slack sources linked from a practitioner setup assistant, reconciled with the app implementation and confirmed practitioner rules
 
 Evidence caveat: Product support, CLI syntax, packageability, allocations, licenses, partner tiers, and program access change over time. The Setup Assistant is a valuable map of the workflow, but each time-sensitive claim must be refreshed from the current source or live org.
 
@@ -91,7 +91,7 @@ The UI's visible cards encode a dependency graph rather than independent tasks:
 8. conditional product-specific environment routes
 9. conditional, three-phase 1GP-to-2GP migration
 
-The preceding **Component Setup and Customization** card is Package Visualizer post-install configuration. Its durable contribution is the automation pattern—idempotent provisioning, least privilege, secret-safe manual boundaries, a read-only connectivity test, then enablement—not an ISV platform prerequisite.
+The preceding **Component Setup and Customization** card is an example of application-specific post-install configuration. Its durable contribution is the automation pattern—idempotent provisioning, least privilege, secret-safe manual boundaries, a read-only connectivity test, then enablement—not an ISV platform prerequisite.
 
 ### Sources that materially corrected or qualified the app
 
@@ -143,7 +143,7 @@ required license and permissions.
 
 ### Product-specific scratch presets
 
-Package Visualizer's current presets are implementation evidence:
+The following presets are practitioner examples, not a current support catalog:
 
 - Agentforce: Partner Developer + `Einstein1AIPlatform` + `einsteinGptSettings.enableEinsteinGptPlatform`
 - Data 360: Partner Developer + `CustomerDataPlatform`, `CustomerDataPlatformLite`, `MarketingUser` + `customerDataPlatformSettings.enableCustomerDataPlatform`

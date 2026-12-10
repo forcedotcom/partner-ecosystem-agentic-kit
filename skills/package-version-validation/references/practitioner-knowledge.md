@@ -40,7 +40,7 @@ sf package version create \
   --installation-key-bypass
 ```
 
-The sample reflects Package Visualizer's Setup Assistant. The installation-key
+The sample illustrates a practitioner setup workflow. The installation-key
 choice is not a universal recommendation, even though bypass is common ISV
 practice.
 
@@ -137,8 +137,7 @@ Package-version creation requires one of these mutually exclusive choices:
   no key barrier, anyone can install the package, subject to the ordinary
   Salesforce permissions needed to perform an installation.
 
-The choice depends on the partner's requirements. Package Visualizer uses
-`--installation-key-bypass`, and ISVs commonly choose bypass, but the future
+The choice depends on the partner's requirements. ISVs commonly choose `--installation-key-bypass`, but the future
 advisor must treat this as a partner-owned distribution decision rather than a
 universal default.
 
@@ -154,10 +153,10 @@ helps the team keep those candidates distinct.
 Example:
 
 ```text
-9.25.0-1  candidate
-9.25.0-2  candidate
+2.0.0-1  candidate
+2.0.0-2  candidate
 …
-9.25.0-7  approved and promoted
+2.0.0-3  approved and promoted
 ```
 
 Each build remains a distinct immutable artifact even if its version number is
@@ -184,7 +183,7 @@ Derived skill implications:
 
 ## Source extract: packaging-lifecycle-deep-dive.md, lines 535–679
 
-## Package Visualizer implementation trace
+## Practitioner implementation trace
 
 ### Setup Assistant
 
@@ -236,7 +235,7 @@ The app's version-detail screen still renders the legacy
 
 ### Version-create request observability
 
-Package Visualizer models these request stages:
+One implementation models these request stages:
 
 ```text
 Queued
@@ -263,49 +262,29 @@ It exposes:
 This is a strong model for the future skill: a build command is asynchronous
 work with an evidence trail, not a single Boolean success.
 
-## Read-only `PkgViz` evidence
+## Practitioner observations and illustrative release example
 
-The authorized org query confirmed:
+Historical read-only assessment showed that create requests can succeed with
+skipped validation, and asynchronous validation can end in success or error.
+Inspect each request and version rather than inferring validation or release
+readiness from the request mode or an org-wide count.
 
-- Alias `PkgViz` targets the production Enterprise Edition org named
-  `Ronit Nuguru (Salesforce PBO)`.
-- `Package2` contained 38 non-deprecated package identities: 31 Managed and
-  7 Unlocked; 3 managed identities were flagged as Data Cloud packages.
-- `Package2Version` contained 731 non-deprecated versions: 520 Released and
-  211 unreleased candidates.
-- Eleven version records showed skipped validation and five showed asynchronous
-  validation.
-- `Package2VersionCreateRequest` contained 1,125 requests: 731 Success and
-  394 Error.
-- Eleven successful requests used skipped validation. Async validation appeared
-  in both Success and Error states, confirming that async is not success by
-  definition.
-
-These counts are point-in-time evidence, not expected entitlements or quality
-targets.
-
-### Concrete Package Visualizer release example
-
-The project file currently contains:
+The following synthetic example illustrates a new version line and its released
+ancestor. It does not describe an actual package or org:
 
 ```json
 {
-  "package": "Package Visualizer",
-  "versionName": "Version 9.26",
-  "versionNumber": "9.26.0.NEXT",
-  "ancestorVersion": "9.25.0"
+  "package": "ExamplePartnerPackage",
+  "versionName": "Version 2.1",
+  "versionNumber": "2.1.0.NEXT",
+  "ancestorVersion": "2.0.0"
 }
 ```
 
-The live org shows:
-
-- seven `9.25.0` candidates;
-- builds 1–6 unreleased;
-- build 7 Released;
-- `9.26.0-1` Released with the released `9.25.0-7` `04t` as its ancestor.
-
-This is the reference example for teaching candidate-build iteration, release
-selection, alias mapping, and linear ancestry.
+For example, `2.0.0-1` may remain unreleased while `2.0.0-3` is
+promoted. A released `2.1.0-1` can then reference that promoted `04t` as its
+ancestor. Verify candidate-build identity, release state, alias mapping, and
+ancestry in the target org.
 
 ### Error-sample lesson
 
@@ -324,7 +303,7 @@ Derived troubleshooting rule:
 
 The cross-package aggregate result for
 `HasPassedCodeCoverageCheck` did not agree with direct record-level results on
-the current Package Visualizer lineage. Do not use a Boolean aggregate alone as
+one observed package lineage. Do not use a Boolean aggregate alone as
 promotion evidence; retrieve the selected version and request directly and
 verify through the supported package-version report.
 

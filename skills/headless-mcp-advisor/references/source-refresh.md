@@ -1,5 +1,16 @@
 # Source refresh guide
 
+## Focused refresh: 2026-12-10
+
+The readable official custom-server guide now explicitly states that ISV
+managed packages cannot include hosted MCP server configurations. The readable
+managed Apex for Agentforce guide describes global entry points and recommends
+`@JsonAccess` for the input and output wrappers in its managed Apex pattern.
+The earlier review notes below describe what was accessible at that time.
+Refresh these claims for the target release before use.
+[Custom servers](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/custom-servers.html)
+· [Managed Apex for Agentforce](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-manpkgs-agent.html)
+
 ## Focused refresh: 2026-10-22
 
 Retrieved the official Metadata Coverage Report, custom-server guide,
