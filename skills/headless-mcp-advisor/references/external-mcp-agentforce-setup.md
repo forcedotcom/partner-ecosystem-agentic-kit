@@ -45,8 +45,11 @@ the connection, selects tools, and adds MCP tool actions to the agent.
    the risk for that tool. Discovered tools are candidates for the allowlist.
 3. **Save the intended allowlist.** Show the tools to add, keep, or remove.
    Submit the full intended selection because the assets update replaces the
-   allowlist. Check for concurrent changes and read it back to confirm the
-   outcome. For later drift review,
+   allowlist. Before submitting, re-read the configuration and stop if it has
+   changed. Use a conditional update if supported by the target API. A re-read
+   cannot prevent an edit between the check and the write; without a conditional
+   update, coordinate an exclusive admin change window and explain the remaining
+   risk. Read back the outcome. For later drift review,
    the fetch operation contacts the remote endpoint and returns the latest
    comparison without saving changes to the allowlist. A credential update
    that includes the authorization block replaces that entire block. The

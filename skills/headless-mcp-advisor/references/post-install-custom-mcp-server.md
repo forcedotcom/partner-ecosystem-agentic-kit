@@ -22,6 +22,12 @@ selection to the intended user's task. A read-only use case needs backing
 actions whose behavior and permissions support that scope.
 [Salesforce Setup instructions](https://help.salesforce.com/s/articleView?id=platform.api_catalog_create_custom_salesforce_mcp_servers.htm&type=5)
 
+**Evidence boundary:** A reviewed practitioner implementation demonstrates
+create-once provisioning and a Setup handoff, preserving existing servers.
+Namespace discovery checks and optional upgrade automation below are design
+recommendations that require their own subscriber-org and failure-case tests;
+do not present those steps as established by that implementation alone.
+
 ## LWC front end and Apex backend
 
 **LWC.** Load the server state through a read-only Apex method. Show whether

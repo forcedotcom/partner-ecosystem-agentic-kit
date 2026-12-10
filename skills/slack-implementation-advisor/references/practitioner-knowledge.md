@@ -74,7 +74,6 @@ The current packageable Agentforce topic explicitly lists:
 - Agent Actions — `GenAiFunction`
 - Agent Topics — `GenAiPlugin`
 - Prompt Templates — `GenAiPromptTemplate`
-- Agent Templates — `BotTemplate`, `GenAiPlannerBundle`
 
 Packaged actions and topics must be in the Agentforce Asset Library.
 

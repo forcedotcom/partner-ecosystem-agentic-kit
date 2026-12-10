@@ -57,7 +57,6 @@ The current packageable Agentforce topic explicitly lists:
 - Agent Actions — `GenAiFunction`
 - Agent Topics — `GenAiPlugin`
 - Prompt Templates — `GenAiPromptTemplate`
-- Agent Templates — `BotTemplate`, `GenAiPlannerBundle`
 
 Packaged actions and topics must be in the Agentforce Asset Library.
 
@@ -71,7 +70,8 @@ A practitioner implementation also listed `AiAuthoringBundle` and `LightningType
 
 ## 23. Setup Assistant Linked-Source Deep Dive
 
-Full analysis: [ISV Development Environment Deep Dive](setup-assistant-deep-dive.md)
+Provenance: The full ISV Development Environment Deep Dive is not included in
+the distributed skill. The reviewed source extract is retained below.
 
 Source type: Current official Salesforce/Slack sources linked from a practitioner setup assistant, reconciled with the app implementation and confirmed practitioner rules
 

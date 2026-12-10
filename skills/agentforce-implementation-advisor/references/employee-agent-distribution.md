@@ -1,17 +1,14 @@
 # Next-generation Employee Agent distribution
 
-Use this guidance for an ISV distributing an Employee Agent or comparing
-Agent Script agents with packageable agent templates. Refresh the sources and
+Use this guidance for an ISV distributing an Employee Agent. Refresh the sources and
 the exact package type, API version, agent type, and org before claiming support.
 
 ## Recommendation for a new Employee Agent
 
 Recommend the next-generation Agentforce Builder and Agent Script for new
-Employee Agents. Do not recommend creating a legacy-builder agent or using
-legacy agent-template packaging as an alternative for a new Employee Agent.
+Employee Agents. Do not recommend creating a legacy-builder agent.
 The subscriber can start with an available Employee Agent template in the new
-Builder; that is an Agent Script-based agent creation path, not proof of an ISV
-packageable template. Package managed invocable Apex for business capabilities,
+Builder. Package managed invocable Apex for business capabilities,
 define subagents and their local actions in Agent Script, and use the
 practitioner carrier-and-install pattern below where direct packaging is not
 established. Do not recommend packaging `GenAiPlugin` or `GenAiFunction` for
@@ -26,28 +23,9 @@ existing legacy assets only when the partner explicitly asks, with current
 support and migration checks; do not turn that discussion into a new-build
 recommendation.
 
-## Separate the two template decisions
-
-- **Documented fact to refresh:** A subscriber can create a next-generation
-  agent from an available template and work with its Agent Script. Creating an
-  agent from a template does not prove that the resulting agent can be
-  generated and distributed as an ISV's packageable template.
-- **Documented limitation to refresh:** Salesforce's documented `agent generate
-  template` workflow does not support agents using Agent Script as their
-  blueprint. It generates a `BotTemplate` and a template-specific
-  `GenAiPlannerBundle` for eligible agents; do not recommend that route as
-  available for an Agent Script-based Employee Agent without current evidence
-  of a supported change. Metadata availability and deployability do not prove
-  managed-package eligibility.
-- **Recommendation:** For a new Employee Agent, use the Agent Script route.
-  If assessing an existing agent, ask how it was authored before interpreting
-  its template and packaging options.
-
 Sources to refresh:
 
 - https://developer.salesforce.com/docs/ai/agentforce/guide/agent-dx-troubleshooting.html
-- https://developer.salesforce.com/docs/platform/salesforce-cli-reference/guide/cli_reference_agent_generate_template.html
-- https://developer.salesforce.com/docs/platform/pkg2-dev/guide/dev2gp-package-agent-templates.html
 - https://developer.salesforce.com/docs/platform/pkg2-dev/guide/dev2gp-packageable-agentforce-md.html
 - https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-manpkgs-agent.html
 - https://developer.salesforce.com/docs/ai/agentforce/guide/ascript-ref-actions.html
@@ -65,16 +43,22 @@ For an Agent Script-based next-generation Employee Agent:
    prompt templates only when needed and packageable. Use a thin `global`
    class with a `global static @InvocableMethod`, and global input/output
    wrappers, invocable variables and custom types as applicable. Follow the
-   current managed Apex guidance on `@JsonAccess`, constructors, list contracts,
+   current managed Apex guidance on constructors, list contracts,
    sharing, CRUD/FLS and immutable global API design; delegate internal work to
-   non-global implementation classes. A base package plus an Agentforce extension
+   non-global implementation classes. For the documented managed Agentforce Apex
+   wrapper pattern, Salesforce recommends `@JsonAccess(serializable='always'
+   deserializable='always')` on both input and output wrapper classes. Validate
+   the selected serialization path; a successful preview without the annotation
+   does not establish a general exception. A base package plus an Agentforce extension
    is optional, not a universal requirement; describe dependencies and versioning.
 2. **Partner delivers setup:** following the practitioner pattern in
    `agent-script-packaging-pattern.md`, select an appropriate carrier, such as
    an LWC data module for guided presentation or a static resource for a
    file-oriented script, and provide instructions for the supported creation
-   or import path. Define each action locally in the relevant Agent Script
-   subagent with an Apex target and describe its inputs, outputs and use. A
+   or import path. For partner-provided Apex capabilities using this pattern,
+   define a local action in the relevant Agent Script subagent with an Apex
+   target and describe its inputs, outputs and use. Route Salesforce Standard
+   and MCP tools through their supported asset and registration paths. A
    carrier delivers content; it does not create an agent.
 3. **Subscriber sets up:** enable the required features and licenses, install
    the package, assign and review permissions, create an Employee Agent using

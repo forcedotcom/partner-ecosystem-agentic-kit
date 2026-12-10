@@ -40,12 +40,14 @@ class PortabilityRegressionTests(unittest.TestCase):
             self.assertEqual(expected, actual, relative)
         # Keep the original baseline and record approved anonymization separately.
         approved = json.loads((ROOT / "tests/fixtures/practitioner-anonymization.json").read_text())
+        refreshed = json.loads((ROOT / "tests/fixtures/practitioner-guidance-refresh.json").read_text())
         for relative, expected in baseline["domain_reference_sha256"].items():
             renamed = relative.replace("oem-isv-advisor", "isv-partner-advisor")
             data = (ROOT / renamed).read_bytes()
             if relative.endswith("/practitioner-knowledge-policy.md"):
                 data = data.replace(b"ISV Partner Advisor", b"OEM/ISV Advisor")
             expected = approved.get(relative, expected)
+            expected = refreshed.get(relative, expected)
             self.assertEqual(expected, hashlib.sha256(data).hexdigest(), relative)
 
     def test_practitioner_guidance_is_generic_and_preserves_key_rules(self):

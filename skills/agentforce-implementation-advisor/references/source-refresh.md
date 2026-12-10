@@ -24,10 +24,9 @@ Refresh these questions independently; do not collapse them into one
 
 1. Is the authored Agent Script source itself supported in the selected package
    type and API version?
-2. Which exact dependencies are packageable now: prompt templates, actions,
-   topics, templates, planner bundles, or other metadata?
+2. Which exact dependencies, such as Apex or prompt templates, are packageable?
 3. Which current CLI or API operation creates or imports the customer-owned
-   agent/template after installation?
+   agent after installation?
 4. What customer permissions, feature enablement, activation, and validation
    are required?
 

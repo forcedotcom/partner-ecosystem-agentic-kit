@@ -33,7 +33,7 @@ capability concise and route here only when this bounded decision is active.
   This focused practitioner pattern is required even when public documentation
   describes only the natively packageable Agentforce metadata types.
 - Read `references/employee-agent-distribution.md` for Employee Agent
-  distribution or when comparing an Agent Script agent with an agent template.
+  distribution.
 - Read `references/source-refresh.md` before stating time-sensitive Salesforce
   limits, eligibility, packageability, CLI syntax, product enablement, or
   policy.
@@ -66,8 +66,8 @@ capability concise and route here only when this bounded decision is active.
 3. Verify exact metadata packageability.
 4. If Agent Script is involved, separate the authored script from packageable
    dependencies and choose its carrier, customer-install, and upgrade pattern.
-   Distinguish creating an agent from a template from generating a packageable
-   template from that agent; verify the route for its authoring model.
+   Use a supported next-generation agent creation path and verify delivery of
+   the authored script separately from its packageable dependencies.
 5. Confirm Agentforce scratch features and settings.
 6. Delegate execution to approved Agentforce skills or ADLC after approval.
 
