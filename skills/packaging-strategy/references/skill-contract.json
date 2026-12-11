@@ -44,6 +44,11 @@
   },
   "relationships": [
     {
+      "target": "data-360-implementation-advisor",
+      "kind": "consults",
+      "when": "Data 360 or data-kit distribution affects package composition; return the documented metadata boundary without changing ownership of the packaging decision."
+    },
+    {
       "target": "platform-constraints",
       "kind": "consults",
       "when": "Limits, metadata support, scale, or platform supportability materially changes this decision."

@@ -2,7 +2,7 @@
 name: data-360-implementation-advisor
 description: Use for Data 360 architecture, data-kit workflow, scratch entitlement, metadata packageability, activation ordering, and partner-solution integration decisions. Owns Data 360 architecture and implementation patterns that affect partner solutions and packaging.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   contract-schema: "1.0.0"
   role: "focused-advisor"
   primary-capability: "implementation-best-practices"
@@ -47,6 +47,10 @@ capability concise and route here only when this bounded decision is active.
 
 1. Confirm PBO entitlement or Partner Support enablement.
 2. Map required metadata types to current packageability.
+   When a partner distributes a data kit alongside platform metadata, read
+   the [package-boundary decision gate](references/source-refresh.md#decision-gate-data-360-and-salesforce-platform-package-boundaries)
+   and return the constraint to the packaging owner. Keep it separate from
+   subscriber eligibility and commercial tiering.
 3. Model data-kit retrieve, deploy, and activation lifecycle.
 4. Validate dependencies and target-org shape.
 5. Delegate execution to dynamically discovered Data 360 skills after approval.

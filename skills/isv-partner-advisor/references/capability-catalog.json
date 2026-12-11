@@ -60,7 +60,7 @@
     },
     {
       "id": "packaging-distribution",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "role": "capability-router",
       "modes": [
         "ask",
@@ -173,7 +173,7 @@
         },
         {
           "id": "packaging-strategy",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -329,7 +329,7 @@
         },
         {
           "id": "data-360-implementation-advisor",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-advisor",
           "modes": [
             "ask",

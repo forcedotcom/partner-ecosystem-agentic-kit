@@ -32,7 +32,8 @@ class SkillContractTests(unittest.TestCase):
             report = CONTRACTS.inspect_contract(ROOT / "skills" / entry["id"])
             updated = {"solution-discovery", "headless-mcp-advisor",
                        "package-version-validation", "environment-portfolio",
-                       "scratch-org-shape"}
+                       "scratch-org-shape", "data-360-implementation-advisor",
+                       "packaging-strategy", "packaging-distribution"}
             expected = ("2.0.1" if entry["id"] == "isv-partner-advisor"
                         else "1.0.2" if entry["id"] in updated else "1.0.1")
             self.assertEqual(expected, report["skill_version"])
