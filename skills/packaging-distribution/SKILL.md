@@ -2,7 +2,7 @@
 name: packaging-distribution
 description: Route and synthesize ISV decisions about packageability, managed 2GP, package architecture, versions, ancestry, promotion, migration, listings, distribution, and upgrades. Use when a partner asks whether or how a Salesforce solution should be packaged or distributed.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   contract-schema: "1.0.0"
   role: "capability-router"
   primary-capability: "packaging-distribution"
@@ -30,7 +30,9 @@ approved Salesforce skill libraries and Salesforce CLI workflows.
 
 ## Focused routing
 
-- Strategy and boundaries: `packaging-strategy`.
+- Strategy and boundaries: `packaging-strategy`. For Data 360 distribution,
+  include its data-kit package-boundary finding in the final recommendation,
+  including when the partner changes the target market or tiering.
 - Repository packageability: `packageability-assessment`.
 - PBO, namespace, package identity: `managed-2gp-foundation`.
 - Build and candidate validation: `package-version-validation`.

@@ -2,7 +2,7 @@
 name: packaging-strategy
 description: Use when a partner asks whether to package, which packaging model to use, where package boundaries belong, or how packaging affects distribution and upgrades. Owns Whether, what, and how to package; managed 2GP, migration, package boundaries, and distribution model.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   contract-schema: "1.0.0"
   role: "focused-advisor"
   primary-capability: "packaging-distribution"
@@ -48,6 +48,10 @@ capability concise and route here only when this bounded decision is active.
 1. Clarify product and subscriber model.
 2. Choose package versus unpackaged delivery.
 3. Define package boundaries and dependencies.
+   For Data 360/data-kit distribution, consult `data-360-implementation-advisor` or
+   read its [package-boundary decision gate](../data-360-implementation-advisor/references/source-refresh.md#decision-gate-data-360-and-salesforce-platform-package-boundaries)
+   before recommending a package layout. Apply and carry forward the
+   metadata constraint independently of buyer, entitlement, or tier changes.
 4. Compare managed 2GP, unlocked, migration, and hybrid choices.
 5. Identify distribution, upgrade, and off-platform implications.
 
