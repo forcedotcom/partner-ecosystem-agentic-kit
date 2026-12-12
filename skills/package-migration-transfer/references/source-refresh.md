@@ -9,6 +9,7 @@ source was reviewed when it was inaccessible.
 Refresh before stating current limits, eligibility, packageability, CLI flags,
 Security Review policy, program tier, or product enablement.
 
-## URLs retained from the selected source extracts
+## Decision sources
 
-- https://developer.
+- [Move to 2GP](https://developer.salesforce.com/docs/platform/pkg1-dev/guide/move-to-second-gen-pkg.html) — verify the 1GP conversion and subscriber migration path.
+- [Transfer a Second-Generation Managed Package to a Different Dev Hub](https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev2gp-package-transfer.html) — use for Dev Hub ownership recovery, not as a substitute for 1GP migration.

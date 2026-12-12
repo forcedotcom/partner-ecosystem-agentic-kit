@@ -156,23 +156,15 @@ each dependent `04t` back to version details. The future skill should:
 
 ## Patch versions
 
-A nonzero patch segment creates a patch version. Current documentation limits
-patches to small fixes on an existing released major/minor line.
+Refresh [Patch Versions for Second-Generation Managed Packages](https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-create-patch-version.html)
+for the current restrictions and eligibility.
 
-Important constraints include restrictions on adding or deleting components,
-changing APIs or visibility, adding features, settings, dependencies, or web
-services, and changing certain Apex relationships or modifiers.
-
-Other documented prerequisites:
-
-- the patch ancestor is Released;
-- the patch shares the ancestor's major and minor numbers;
-- the patch inherits features and settings from its ancestor;
-- Partner Support must enable patch versioning in the namespace org;
-- managed-package patching is tied to Security Review eligibility.
-
-Derived skill implication: recommend a new minor version unless the requested
-change fits the current patch contract and patch enablement is confirmed.
+Derived skill implication: recommend a new minor version unless the change is
+a small fix on the existing release line and meets the current patch rules.
+Before recommending a patch, verify the exact change against those rules,
+confirm a Released ancestor on the same major/minor line, and confirm the
+namespace org is enabled for patching. If a required check is unknown, do not
+call the patch ready.
 
 ## Step 6: Promote the approved version to Released
 

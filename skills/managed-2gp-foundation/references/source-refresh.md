@@ -9,7 +9,7 @@ source was reviewed when it was inaccessible.
 Refresh before stating current limits, eligibility, packageability, CLI flags,
 Security Review policy, program tier, or product enablement.
 
-## URLs retained from the selected source extracts
+## Decision sources
 
-- https://developer.
-- https://trailhead.
+- [Enable Dev Hub and Second-Generation Managed Packaging](https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-pkg-enable-devhub.html) — verify the partner packaging foundation before creating a package.
+- [Create and Register Your Namespace](https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-create-namespace.html) — confirm namespace ownership and linking before recommending an irreversible action.

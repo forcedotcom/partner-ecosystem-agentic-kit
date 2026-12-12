@@ -389,7 +389,7 @@ Examples:
 
 ## 16. Settings (Metadata API)
 
-URL: https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_settings.htm
+Current URL: https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/meta-settings.html
 
 Source type: Atlas Metadata API Developer Guide catalog
 
