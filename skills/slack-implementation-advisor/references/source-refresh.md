@@ -9,9 +9,7 @@ source was reviewed when it was inaccessible.
 Refresh before stating current limits, eligibility, packageability, CLI flags,
 Security Review policy, program tier, or product enablement.
 
-## URLs retained from the selected source extracts
+## Decision sources
 
-- https://api.
-- https://developer.
-- https://doc
-- https://partner
+- [Slack Partner Sandboxes](https://docs.slack.dev/tools/partner-sandboxes/) — verify partner eligibility and the Slack-specific provisioning path separately from Salesforce environments.
+- [Slack developer documentation](https://docs.slack.dev/) — open the exact distribution, OAuth, or app configuration topic before making a current claim. If the issue is Salesforce packageability, use the relevant Salesforce specialist's reference.

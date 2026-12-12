@@ -59,6 +59,7 @@ Search Salesforce Docs MCP for “Packages and Data Kits” if the saved URL
 moves or doesn't resolve, then use the approved official-documentation
 fallback. Verify the exact component and delivery path in the
 [Data 360 2GP workflow](https://developer.salesforce.com/docs/data/data-cloud-dev/guide/data-cloud-2gp-workflow.html)
-and linked coverage sources. Don't infer component packageability from the
-split rule. If current corroboration is unavailable, call the packaged rule
-last-known, state what remains unverified, and do not endorse a mixed package.
+and the [Data 360 metadata component cheat sheet](https://developer.salesforce.com/docs/data/data-cloud-dev/guide/component-cheatsheet.html).
+Don't infer component packageability from the split rule. If current
+corroboration is unavailable, call the packaged rule last-known, state what
+remains unverified, and do not endorse a mixed package.

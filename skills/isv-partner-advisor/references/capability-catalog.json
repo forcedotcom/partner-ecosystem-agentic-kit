@@ -80,7 +80,7 @@
       "focused_skills": [
         {
           "id": "managed-2gp-foundation",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -96,7 +96,7 @@
         },
         {
           "id": "package-ancestry-dependencies",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -110,7 +110,7 @@
         },
         {
           "id": "package-migration-transfer",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -158,7 +158,7 @@
         },
         {
           "id": "packageability-assessment",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -209,7 +209,7 @@
       "focused_skills": [
         {
           "id": "environment-portfolio",
-          "version": "1.0.2",
+          "version": "1.0.3",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -223,7 +223,7 @@
         },
         {
           "id": "namespace-access-governance",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -240,7 +240,7 @@
         },
         {
           "id": "org-provisioning-diagnostics",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -257,7 +257,7 @@
         },
         {
           "id": "pbo-dev-hub-foundation",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -274,7 +274,7 @@
         },
         {
           "id": "scratch-org-shape",
-          "version": "1.0.2",
+          "version": "1.0.3",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -329,7 +329,7 @@
         },
         {
           "id": "data-360-implementation-advisor",
-          "version": "1.0.2",
+          "version": "1.0.3",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -359,7 +359,7 @@
         },
         {
           "id": "implementation-pattern-router",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-router",
           "modes": [
             "ask",
@@ -373,7 +373,7 @@
         },
         {
           "id": "slack-implementation-advisor",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-advisor",
           "modes": [
             "ask",
@@ -388,7 +388,7 @@
         },
         {
           "id": "tableau-next-implementation-advisor",
-          "version": "1.0.1",
+          "version": "1.0.2",
           "role": "focused-advisor",
           "modes": [
             "ask",

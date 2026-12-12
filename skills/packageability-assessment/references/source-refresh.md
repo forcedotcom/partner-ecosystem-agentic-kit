@@ -9,13 +9,8 @@ source was reviewed when it was inaccessible.
 Refresh before stating current limits, eligibility, packageability, CLI flags,
 Security Review policy, program tier, or product enablement.
 
-## URLs retained from the selected source extracts
+## Decision sources
 
-- https://checkli
-- https://developer.
-- https://github.com/Sale
-- https://github.com/forcedotcom/
-- https://help.
-- https://lab
-- https://partner
-- https://trailhead.
+- [Packageable Components for managed 2GP](https://developer.salesforce.com/docs/platform/pkg2-dev/guide/packaging-packageable-components.html) — verify managed-package support for the exact component type.
+- [Metadata Coverage Report](https://developer.salesforce.com/docs/success/metadata-coverage-report/references/coverage-report/metadata-coverage-report.html) — use the relevant API version and packaging column. Metadata API availability alone does not prove packageability.
+- For an optional scanner, CLI, or partner tool, verify the exact official source only if it affects the assessment. A tool or checklist link is not packageability evidence.
