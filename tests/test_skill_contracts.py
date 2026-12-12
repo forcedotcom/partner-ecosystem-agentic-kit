@@ -1,8 +1,10 @@
 import importlib.util
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).parents[1]
 SPEC = importlib.util.spec_from_file_location("library_contracts", ROOT / "skills/isv-partner-advisor/scripts/check_skill_contracts.py")
@@ -28,16 +30,27 @@ class SkillContractTests(unittest.TestCase):
             entries.append(capability)
             entries.extend(capability["focused_skills"])
         self.assertEqual(27, len(entries))
+        version_overrides = {"isv-partner-advisor": "2.0.1", "environment-portfolio": "1.0.3",
+                             "scratch-org-shape": "1.0.3", "data-360-implementation-advisor": "1.0.3"}
+        updated = {"solution-discovery", "headless-mcp-advisor", "package-version-validation",
+                   "packaging-strategy", "packaging-distribution", "implementation-pattern-router",
+                   "managed-2gp-foundation", "namespace-access-governance",
+                   "org-provisioning-diagnostics", "package-ancestry-dependencies",
+                   "package-migration-transfer", "packageability-assessment",
+                   "pbo-dev-hub-foundation", "slack-implementation-advisor",
+                   "tableau-next-implementation-advisor"}
         for entry in entries:
             report = CONTRACTS.inspect_contract(ROOT / "skills" / entry["id"])
-            updated = {"solution-discovery", "headless-mcp-advisor",
-                       "package-version-validation", "environment-portfolio",
-                       "scratch-org-shape", "data-360-implementation-advisor",
-                       "packaging-strategy", "packaging-distribution"}
-            expected = ("2.0.1" if entry["id"] == "isv-partner-advisor"
-                        else "1.0.2" if entry["id"] in updated else "1.0.1")
+            default = "1.0.2" if entry["id"] in updated else "1.0.1"
+            expected = version_overrides.get(entry["id"], default)
             self.assertEqual(expected, report["skill_version"])
             self.assertEqual(report["skill_version"], entry["version"])
+
+    def test_source_refresh_urls_use_complete_hosts(self):
+        for path in (ROOT / "skills").glob("*/references/source-refresh.md"):
+            for url in re.findall(r"https?://[^\s)<>]+", path.read_text()):
+                with self.subTest(path=path.relative_to(ROOT), url=url):
+                    self.assertRegex(urlsplit(url).hostname or "", r"^[\w.-]+\.[a-z]{2,}$")
 
     def test_readonly_advisors_do_not_own_act(self):
         for name in ("packaging-strategy", "packageability-assessment", "package-ancestry-dependencies", "environment-portfolio", "implementation-pattern-router"):

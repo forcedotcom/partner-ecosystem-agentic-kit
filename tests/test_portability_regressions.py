@@ -64,11 +64,12 @@ class PortabilityRegressionTests(unittest.TestCase):
 
     def test_beta_clarifications_are_in_the_portable_runtime_payload(self):
         files, versions = prepare_harness.payload(ROOT)
-        for skill in ("environment-portfolio", "package-version-validation"):
+        for skill, version in (("environment-portfolio", "1.0.3"),
+                               ("package-version-validation", "1.0.2")):
             relative = f"skills/{skill}/references/beta-eligibility.md"
             self.assertIn(relative, files)
             self.assertEqual((ROOT / relative).read_bytes(), files[relative])
-            self.assertEqual("1.0.2", versions[skill])
+            self.assertEqual(version, versions[skill])
 
     def test_catalog_routes_by_id_and_ask_is_not_required(self):
         checker = prepare_harness.checker(ROOT)

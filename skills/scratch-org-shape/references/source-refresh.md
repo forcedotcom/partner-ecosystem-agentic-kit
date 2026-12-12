@@ -10,7 +10,7 @@ edition, entitlement, API-version, or CLI claim as current.
    Salesforce documentation read-only.
 3. Verify the exact value against the relevant source:
    - [Scratch Org Features catalog](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_scratch_orgs_def_file_config_values.htm)
-   - [Metadata API Settings catalog](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_settings.htm)
+   - [Metadata API Settings catalog](https://developer.salesforce.com/docs/platform/api-metadata/references/meta-types/meta-settings.html)
    - [Supported Scratch Org Editions and Allocations](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_scratch_orgs_editions_and_allocations.htm)
    - [Project Configuration File for a Second-Generation Managed Package](https://developer.salesforce.com/docs/atlas.en-us.pkg2_dev.meta/pkg2_dev/sfdx_dev2gp_config_file.htm)
      when determining the effective package-build definition, including the
