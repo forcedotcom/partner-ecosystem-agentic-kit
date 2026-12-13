@@ -46,10 +46,9 @@ and obtain explicit approval for each material change covered by the Act plan.
    and the partner's deployment policy allow it, validate the scoped payload
    with `sf project deploy start --dry-run` without a `--test-level` override.
    After successful validation, deploy the same payload to the same target under
-   the partner's scoped approval, using the same test behavior. PEAK uses the
-   Salesforce CLI directly for this ECA-only path. For other production payloads
-   or deployments that require Apex tests, delegate the approved validation and
-   quick deploy to `platform-metadata-deploy`.
+   the partner's scoped approval, using the same test behavior. For other
+   production payloads or deployments that require Apex tests, delegate the
+   approved validation and quick deploy to `platform-metadata-deploy`.
    Verify the ECA and its `Packaged` state in the PBO after deployment.
    [Salesforce deployment test rules](https://developer.salesforce.com/docs/platform/api-metadata/guide/meta-deploy-running-tests.html)
 3. Delegate retrieval from the same PBO to `platform-metadata-retrieve`. Use
