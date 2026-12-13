@@ -28,32 +28,45 @@ to create an empty core package.
 
 ### Install order follows verified dependencies
 
-Recommend declaring a dependency on core only when the data kit needs a
-core-owned component to build or install, such as a direct reference to a
-custom object or field delivered by core. Selling one offer, targeting
-enterprises, requiring Data 360 for every buyer, or installing both packages
-in the same org is not evidence of that need. If the kit only needs data the
-core app produces at runtime, explain that as a deployment or runtime
-prerequisite, not a reason by itself to declare a package dependency. If the
-technical need is unknown, don't recommend declaring one; ask which
-core-owned component the kit references.
+The [managed 2GP Data 360 packaging guide](https://developer.salesforce.com/docs/platform/pkg2-dev/guide/dev2gp-package-data-cloud.html)
+calls for declaring dependencies between related packages. Determine which
+package actually needs the other's metadata to build or install, such as a
+direct reference to an object or field delivered by the other package. Buyer,
+tier, entitlement, and a shared subscriber org do not establish a technical
+dependency. If one package only consumes data the other produces at runtime,
+document that deployment or runtime prerequisite separately; it is not by
+itself a package dependency.
 
-Separate packaging does not by itself determine installation order. If the
-Data 360 package declares the core package as a dependency, install a compatible
-core version first or verify it is already installed. If there is no dependency
-between them, subscribers can install the two packages in either order. If the
-dependency is unknown in Ask mode, give both branches and ask which package
-declares it or what package dependency evidence is available; don't inspect a
-project or org in Ask.
+Check the exact versions being installed or upgraded. Follow the verified
+[direct and transitive dependencies](https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-dev-dev2gp-create-dependencies.html)
+and install each compatible prerequisite first, or confirm it's already installed:
+
+- If the data-kit package depends on core, core goes first.
+- If core depends on the data-kit package, the kit package goes first.
+- If the target versions are verified independent and no other install
+  prerequisite imposes an order, the packages can be installed in either order.
+- If the evidence is missing or incomplete, the order is unknown. An absent
+  declaration alone does not prove independence. In Ask mode, ask for the exact
+  target versions, their resolved dependency records, and any cross-package
+  component references or install prerequisites. Use supplied evidence only;
+  do not inspect a repository or org in Ask.
+
+If the evidence identifies one prerequisite version, use that version in the
+checklist. Do not write “or later,” “latest,” or a minimum unless the actual
+dependency selector or resolved records support it.
 
 Carry the same condition into subscriber checklists, upgrade notes, and examples.
 For independent packages, give one install step: “Install the two packages in
 either order.” Don't number the packages as successive steps, suggest a default
-order, or list either install again. When the dependency is unknown, show both
-branches in the install step rather than assuming an order. Separately, after
-installing the data-kit package, deploy its components and perform any required
-activation. That sequence does not require the core package to be installed
-first unless an actual prerequisite calls for it.
+order, or list either install again. When the dependency is unknown, show the
+conditional choices inside the install step and leave the actual order pending
+verification; neither order is a safe default. If an install test fails,
+verify its cause before recommending a new package dependency.
+
+Group the package installation steps together. List component deployment and
+any required activation separately as work after the kit package is installed.
+Do not put deployment or activation between the two package installs unless
+the supplied evidence shows it is a prerequisite.
 
 Search Salesforce Docs MCP for “Packages and Data Kits” if the saved URL
 moves or doesn't resolve, then use the approved official-documentation
