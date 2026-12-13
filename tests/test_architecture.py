@@ -75,6 +75,16 @@ class AdvisorArchitectureTests(unittest.TestCase):
                 links.append(resolved)
         self.assertIn((folder / "references" / "partner-journey.md").resolve(), links)
 
+    def test_eca_packaging_reference_is_routed_by_packaging_distribution(self):
+        capability = next(item for item in self.catalog["capabilities"]
+                          if item["id"] == "packaging-distribution")
+        self.assertIn("External Client App", capability["owns"])
+        self.assertIn("development-environment", capability["supporting_capabilities"])
+        folder = ROOT / "skills/packaging-distribution"
+        reference = "references/external-client-app-packaging.md"
+        self.assertIn(f"]({reference})", (folder / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertTrue((folder / reference).is_file())
+
     def test_plugin_manifests_present_one_isv_oem_advisor_product(self):
         codex = json.loads((ROOT / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
