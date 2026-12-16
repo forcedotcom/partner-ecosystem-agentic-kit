@@ -30,7 +30,7 @@ Sources:
 - [Workflow for Tableau Next Scratch Orgs](https://developer.salesforce.com/docs/analytics/tableau-next-isv-dev/guide/tn-scratch-org-workflow.html)
 - [Use CLI to Deploy Tableau Next Assets from Sandbox to Production](https://developer.salesforce.com/docs/analytics/tableau-next-isv-dev/guide/tn-deploy-assets-using-cli.html)
 
-Package Visualizer preset:
+Illustrative practitioner preset (verify current support):
 
 ```json
 {
@@ -77,7 +77,7 @@ Sources:
 - [Metadata Components for Data 360 Cheat Sheet](https://developer.salesforce.com/docs/data/data-cloud-dev/guide/component-cheatsheet.html)
 - [Workflow for Data 360 Second-Generation Managed Packages](https://developer.salesforce.com/docs/data/data-cloud-dev/guide/data-cloud-2gp-workflow.html)
 
-Package Visualizer preset:
+Illustrative practitioner preset (verify current support):
 
 ```json
 {

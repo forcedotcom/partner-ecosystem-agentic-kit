@@ -66,7 +66,7 @@ Promotion decision model for the future skill:
   connected to its source commit, create request, test results, and approval
   record in whatever system the partner uses.
 
-Package Visualizer exposes a Promote button and asks for confirmation, then
+A practitioner implementation exposes a Promote button and asks for confirmation, then
 patches `Package2Version.IsReleased` through Tooling API. That proves promotion
 can be represented in a UI, but the future skill should use current supported
 CLI/API guidance, show the Salesforce technical state and the partner-defined
@@ -74,7 +74,7 @@ release evidence, and require explicit approval before any write.
 
 ## Optional post-promotion step: recommended version
 
-Package Visualizer's Setup Assistant includes:
+An implementation example includes:
 
 ```bash
 sf package update \

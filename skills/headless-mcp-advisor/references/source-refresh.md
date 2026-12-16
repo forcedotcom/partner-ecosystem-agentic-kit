@@ -1,5 +1,27 @@
 # Source refresh guide
 
+## Focused refresh: 2026-12-15
+
+Reviewed the official public connection and Lightning type guides. For new
+connections on supported clients, agent registration in the Headless Toolkit
+App provisions the ECA. Do not treat the older manual ECA instructions as
+onboarding. Check legacy migration and the separate ChatGPT path before
+handing off client-specific steps. For HXL, distinguish managed action
+wrapper serialization from the classes and fields referenced by the selected
+Lightning type. See [channel rollout](channel-rollout.md) and the
+[Apex and rich output decision checks](decision-guide.md#apex-and-rich-output).
+
+## Focused refresh: 2026-12-10
+
+The readable official custom-server guide now explicitly states that ISV
+managed packages cannot include hosted MCP server configurations. The readable
+managed Apex for Agentforce guide describes global entry points and recommends
+`@JsonAccess` for the input and output wrappers in its managed Apex pattern.
+The earlier review notes below describe what was accessible at that time.
+Refresh these claims for the target release before use.
+[Custom servers](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/custom-servers.html)
+· [Managed Apex for Agentforce](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-manpkgs-agent.html)
+
 ## Focused refresh: 2026-10-22
 
 Retrieved the official Metadata Coverage Report, custom-server guide,
@@ -85,7 +107,8 @@ documentation.
   [Slack partner sandboxes](https://docs.slack.dev/tools/partner-sandboxes/),
   [connect Salesforce and Slack](https://slack.com/help/articles/30754346665747-Connect-Salesforce-and-Slack),
   [connect Slackbot with MCP](https://slack.com/help/articles/52462858006675-Connect-Slackbot-to-Salesforce-with-MCP),
-  [create an External Client App](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html),
+  [new hosted MCP connections and agent registration](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html),
+  [legacy MCP ECA migration](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html),
   [configure Claude](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/claude.html),
   [configure ChatGPT](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/chatgpt.html),
   [Headless 360 (Beta)](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/headless-360-mcp.html).

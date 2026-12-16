@@ -25,11 +25,11 @@ This reference preserves selected material from the user-supplied
 
 ## Source extract: development-environment-interview.md, lines 517–618
 
-## Knowledge packet 4: Package Visualizer practitioner workflow
+## Knowledge packet 4: practitioner workflow
 
-Source: Read-only review of the user-supplied Package Visualizer project, including the named LWCs and their Apex, child-component, permission, message-channel, and configuration dependencies.
+Source: Read-only review of a user-supplied partner project, including the named LWCs and their Apex, child-component, permission, message-channel, and configuration dependencies.
 
-Source caveat: Package Visualizer is practitioner implementation evidence, not a timeless platform specification. It contains durable workflow ideas alongside implementation-era heuristics, field names, product presets, package IDs, Trialforce template IDs, and feature catalogs. Confirmed interview rules and current official Salesforce sources take precedence when they differ.
+Source caveat: The reviewed application is practitioner implementation evidence, not a timeless platform specification. It contains durable workflow ideas alongside implementation-era heuristics, field names, product presets, package IDs, Trialforce template IDs, and feature catalogs. Confirmed interview rules and current official Salesforce sources take precedence when they differ.
 
 ### Lifecycle encoded by the project
 
@@ -61,7 +61,7 @@ or mandatory separation of duties.
   - `EnvironmentHubMember` availability for the API-level PBO check
   - `ActiveScratchOrg` availability before exposing scratch-org management
   - `SignupRequest` availability before exposing programmatic org provisioning
-- Keep the confirmed PBO rule: successful `EnvironmentHubMember` describe is sufficient. Package Visualizer's older combined `LMA + EnvironmentHubMember` PBO heuristic is historical evidence and does not override that rule.
+- Keep the confirmed PBO rule: successful `EnvironmentHubMember` describe is sufficient. An older combined `LMA + EnvironmentHubMember` PBO heuristic is historical evidence and does not override that rule.
 - Retrieve raw Limits API `Max` and `Remaining` values, then derive:
   - `Used = Max - Remaining`
   - utilization percentage
@@ -89,7 +89,7 @@ The future skill must extend this UI-oriented workflow with an execution validat
 4. Run the relevant tests.
 5. Delete and recreate the org to prove the shape is reproducible and not dependent on hidden Setup changes.
 
-Package Visualizer's product presets are useful examples of how features and settings travel together. They are not a stable catalog and must be verified against the current Salesforce release before reuse.
+Practitioner product presets are useful examples of how features and settings travel together. They are not a stable catalog and must be verified against the current Salesforce release before reuse.
 
 ### SignupRequest provisioning lessons
 
@@ -101,7 +101,7 @@ Package Visualizer's product presets are useful examples of how features and set
 - Make org creation an explicit approved action and retain an audit record of the request.
 - Poll the resulting SignupRequest rather than treating request submission as successful org creation.
 - Translate known failures into corrective guidance, especially duplicate username, invalid or unavailable subdomain, missing/unapproved/deleted template, expired TSO, invalid email, and invalid namespace.
-- Re-read the current object describe and official documentation before generating a request. Package Visualizer contains implementation-era field names and purpose options that should not be copied blindly.
+- Re-read the current object describe and official documentation before generating a request. The reviewed application contains implementation-era field names and purpose options that should not be copied blindly.
 
 ### Automation boundary
 

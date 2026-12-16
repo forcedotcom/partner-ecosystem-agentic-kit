@@ -37,15 +37,14 @@ skill.
 
 - **Documented:** Confirmed by the linked current Salesforce documentation.
 - **Practitioner rule:** Supplied during the interview.
-- **Implementation evidence:** Observed in the user-supplied Package Visualizer
-  project.
+- **Implementation evidence:** Observed in a user-supplied partner project.
 - **Live-org evidence:** Observed through read-only Tooling API queries against
-  the authorized `PkgViz` org.
+  an authorized partner org.
 - **Derived skill implication:** Proposed behavior for the future advisor.
 - **Time-sensitive:** Must be refreshed from the current CLI documentation,
   platform documentation, project, or target Dev Hub.
 
-The Package Visualizer implementation and `PkgViz` records are valuable examples,
+Practitioner implementation and historical org records are useful evidence,
 but they do not override the current platform contract.
 
 ## Lifecycle in one view
@@ -179,7 +178,7 @@ The documented version format is:
 MAJOR.MINOR.PATCH.BUILD
 ```
 
-The CLI and Package Visualizer display it as:
+The CLI displays it as:
 
 ```text
 major.minor.patch-build
@@ -222,7 +221,7 @@ Derived skill implications:
 
 The Setup Assistant is not a flat nine-item checklist. It represents four layers:
 
-1. **Package Visualizer installation setup:** configure the installed app and its Tooling API integration.
+1. **Application installation setup:** configure the installed app and its Tooling API integration.
 2. **ISV control-plane baseline:** establish the PBO, enable Dev Hub and managed 2GP, register and link the namespace, and provision developer access.
 3. **Source-driven package lifecycle:** configure DX, scratch shapes, source control, package creation/versioning/promotion, and Security Review evidence.
 4. **Conditional routes:** add product-specific environments only when the solution needs them, or run the separate 1GP-to-2GP migration program only for an existing 1GP estate.

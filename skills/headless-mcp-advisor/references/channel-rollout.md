@@ -34,35 +34,47 @@ unknown. Approval for Salesforce documentation does not approve Slack domains.
    select the available Salesforce standard or customer-configured custom
    server, inspect its tools, connect it, and scope workspace/member/tool
    access. This is Slack's documented connection path; do not replace it with
-   the Claude/ChatGPT External Client App steps without current evidence.
+   another client's authentication steps.
 4. Test a read and, if intended, an approved action in Slackbot as a mapped
    user. Check the returned data and HXL rendering if used. Verify the
    standard servers actually selectable in that Slack environment; the
    Salesforce-wide catalog does not establish Slackbot availability.
 
-## Claude and ChatGPT
+## External clients connecting to Salesforce-hosted servers
 
 1. Enable the selected [standard server](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/servers-reference.html)
    or configure the customer-owned [custom server](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/custom-servers.html)
    in the target Salesforce org. Use Headless 360 (Beta) only when its broad
    Discover/Describe/Dispatch capability fits the job; check a narrower server
    first. A custom server can curate packaged Apex tools and standard tools.
-2. Create an [External Client App](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html)
-   for Salesforce hosted MCP OAuth, with the client-specific callback and
-   required scopes. Salesforce says Connected Apps are unsupported here. Its
-   current guide also says Setup cannot create an ECA directly in a scratch
-   org; check the documented Dev Hub/package route for scratch testing.
-3. Configure each client with the server URL and ECA consumer key using the
-   current [connection overview](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html).
-   [Claude](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/claude.html)
-   uses its custom connector and OAuth client ID. [ChatGPT](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/chatgpt.html)
-   uses its app/developer-mode flow, a callback URL, OAuth client ID, and—per
-   Salesforce's current guide—a client secret. Never collect or record secrets
-   in the advisor's evidence ledger.
-4. Test the connection, tool discovery, a permitted read, and the intended
-   action in each client. Salesforce recommends first testing raw MCP behavior
-   in Postman to separate server/auth issues from model tool selection. Check
-   HXL rendering independently in Claude and ChatGPT when used.
+2. Choose the documented connection path for the exact client:
+   - **New connections for supported clients such as Claude or a partner-built
+     client:** prepare the target org and register the external agent in the
+     subscriber's Headless Toolkit App. Registration provisions the External
+     Client App (ECA). Do not create a manual ECA for a new hosted MCP
+     connection or substitute a Connected App. Use the server URL and the
+     registered agent's OAuth details according to the
+     [connection guide](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html)
+     and [Claude setup guide](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/claude.html)
+     as applicable. Check whether the selected client and server are supported
+     and confirm the subscriber's access and OAuth policies. If a test org
+     cannot use the registration path, verify a supported test environment;
+     do not substitute the packaged-ECA route for direct Salesforce APIs.
+   - **ChatGPT:** follow the distinct [Salesforce-in-ChatGPT setup](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/chatgpt.html).
+     Salesforce currently says ChatGPT does not connect through the Headless
+     Toolkit App. Verify the requested server, tool, and rendering support for
+     that route rather than assuming it matches Claude.
+   - **Existing manually configured MCP ECA:** check the
+     [legacy ECA migration guidance](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html).
+     Treat the manual `mcp_api` path as deprecated, not a fresh-install option.
+     Confirm the current cutoff and server-specific exceptions before advising
+     a subscriber on timing.
+3. Confirm the intended identity, server URL, client type, and authentication
+   configuration. Never collect secrets in the advisor's evidence ledger.
+4. Test connection, tool discovery, a permitted read, and the intended action
+   separately. Where the client path supports it, test raw MCP behavior in
+   Postman to distinguish connection or authentication problems from model
+   tool selection. Verify HXL separately on each supported surface when used.
 
 ## Customer handoff
 

@@ -16,10 +16,8 @@ route.
 - **Documented fact requiring refresh:** Selected Agentforce dependencies can be
   packageable, but support is metadata-type, package-type, and release specific.
   Verify each exact type using `source-refresh.md`.
-- **Implementation evidence:** The supplied sample demonstrates a managed 2GP
-  project containing packageable Agentforce dependencies and a generated agent
-  template/planner bundle. It is evidence for the workflow, not proof that all
-  Agent Script artifacts are universally packageable.
+- **Implementation evidence:** A supplied sample demonstrates managed 2GP
+  dependencies. It does not prove that Agent Script artifacts are packageable.
 
 Use evidence source ID `practitioner-agent-script-packaging-pattern` for the
 rules in this file. Label them `practitioner`, not `fact` or undocumented
@@ -35,8 +33,9 @@ Put ordinary package-owned assets in the managed 2GP boundary when supported:
 - objects, fields, and package data model;
 - LWC and setup user experience;
 - permission sets and least-privilege configuration;
-- exact supported Agentforce dependencies such as prompt templates, actions,
-  topics, templates, or planner bundles after current verification.
+- exact supported Agentforce dependencies such as prompt templates after
+  current verification. For new Employee Agents, use the local-action guidance
+  in `employee-agent-distribution.md`.
 
 The package owns these dependencies and their upgrade lineage.
 
@@ -68,7 +67,7 @@ After installation, guide the customer through a visible setup flow that:
 1. verifies Agentforce enablement, permissions, licenses, and required package
    dependencies;
 2. retrieves or presents the delivered Agent Script;
-3. creates or imports the customer-owned agent/template/Bot and BotVersion using
+3. creates or imports the customer-owned agent using
    the currently supported Agentforce CLI, API, or documented UI route;
 4. resolves namespaced references to the packaged actions, topics, prompt
    templates, Apex, and other dependencies;

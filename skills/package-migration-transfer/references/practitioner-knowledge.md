@@ -94,7 +94,7 @@ directory and alias references from `sfdx-project.json`. Any packages that
 still depend on the transferred package must identify the dependency by exact
 `04t` or by an alias that resolves to that `04t`.
 
-## Package Visualizer implementation trace
+## Practitioner implementation trace
 
 ---
 

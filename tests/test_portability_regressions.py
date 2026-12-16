@@ -38,12 +38,37 @@ class PortabilityRegressionTests(unittest.TestCase):
                         .replace("OEM or ISV", "ISV"))
             actual = re.search(r"^description: (.+)$", (ROOT / renamed).read_text(), re.M).group(1)
             self.assertEqual(expected, actual, relative)
+        # Keep the original baseline and record approved anonymization separately.
+        approved = json.loads((ROOT / "tests/fixtures/practitioner-anonymization.json").read_text())
+        refreshed = json.loads((ROOT / "tests/fixtures/practitioner-guidance-refresh.json").read_text())
         for relative, expected in baseline["domain_reference_sha256"].items():
             renamed = relative.replace("oem-isv-advisor", "isv-partner-advisor")
             data = (ROOT / renamed).read_bytes()
             if relative.endswith("/practitioner-knowledge-policy.md"):
                 data = data.replace(b"ISV Partner Advisor", b"OEM/ISV Advisor")
+            expected = approved.get(relative, expected)
+            expected = refreshed.get(relative, expected)
             self.assertEqual(expected, hashlib.sha256(data).hexdigest(), relative)
+
+    def test_practitioner_guidance_is_generic_and_preserves_key_rules(self):
+        product = re.compile(r"pkg.?viz|package.?visualizer", re.I)
+        personal_path = re.compile(r"/Users/[^/\s`]+|/home/[^/\s`]+|[A-Z]:\\Users\\", re.I)
+        for path in (ROOT / "skills").rglob("*"):
+            if path.is_file() and path.suffix in {".md", ".json"}:
+                content = path.read_text()
+                self.assertIsNone(product.search(content), str(path))
+                self.assertIsNone(personal_path.search(content), str(path))
+
+        rules = {
+            "package-version-validation": ("Group errors by create request", "Boolean aggregate alone", "partner-owned distribution decision"),
+            "packageability-assessment": ("Group errors by create request", "Boolean aggregate alone", "Distinguish object absence from a permission/access failure"),
+            "org-provisioning-diagnostics": ("idempotently", "Poll the resulting SignupRequest", "current Salesforce release"),
+            "pbo-dev-hub-foundation": ("successful describe of `EnvironmentHubMember`", "Do not infer that the org is Active"),
+        }
+        for skill, phrases in rules.items():
+            content = (ROOT / "skills" / skill / "references/practitioner-knowledge.md").read_text()
+            for phrase in phrases:
+                self.assertIn(phrase, content, skill)
 
     def test_extracted_layouts_resolve_without_source_checkout(self):
         with tempfile.TemporaryDirectory() as tmp:
