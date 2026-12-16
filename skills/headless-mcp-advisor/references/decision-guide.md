@@ -130,10 +130,15 @@ Ask only for information that changes the choice:
   and preview in the [Playground](https://developer.salesforce.com/docs/platform/hxl/guide/playground.html).
 - For Agentforce action output, the documented HXL path uses an Apex-based
   custom Lightning type and direct widget attribute mapping. For an Apex
-  invocable action exposed as a Salesforce hosted MCP tool, it uses two
-  object-based custom Lightning types: a result wrapper and a payload type.
-  The wrapper maps nested `outputValues` into the widget's flat attributes.
-  Route these to the two distinct global coordinator skills in the main skill.
+  invocable action exposed as a Salesforce-hosted MCP tool, use the documented
+  object-based Lightning type path with nested mapping. The current HXL guide
+  shows one object-based type referencing Apex data; an [earlier worked example](https://developer.salesforce.com/blogs/2026/10/building-interactive-ui-with-hxl)
+  splits the result envelope and payload across two types. Don't prescribe a
+  fixed count or assume `outputValues` is the renderer's root. Use the current
+  instructions for the target release, match the renderer paths to the tool's
+  actual response and configured type schema, and validate the widget in the
+  intended MCP client separately from the tool call. Route Agentforce and MCP
+  rendering to the distinct global coordinator skills named in the main skill.
 - For an HXL widget on an MCP channel, [Setup creates/selects the custom server and adds the Apex action](https://developer.salesforce.com/docs/platform/hxl/guide/hxl-mcp-server.html).
   Current documentation then requires retrieving its metadata, adding a
   widget resource and matching tool `uiResource`, deploying it, and activating

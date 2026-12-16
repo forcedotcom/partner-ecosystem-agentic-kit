@@ -31,7 +31,7 @@ not promotion of a weaker observation into a stronger one.
 | Metadata | Source-format location under a package/source directory | Assess |
 |---|---|---|
 | ApexClass | `main/default/classes/<Name>.cls` and `<Name>.cls-meta.xml` | Find the selected `global @InvocableMethod`, input/output `@InvocableVariable` contract, test class, namespace, class access, and any current Agentforce/HXL requirements. For referenced Apex result classes, check `@AuraEnabled` fields and whether the selected type path requires `@JsonAccess`. The actual source root may differ. |
-| LightningTypeBundle | `main/default/lightningTypes/<typeName>/schema.json` and optional `renderer.json` | For HXL output, confirm renderer at the type root, widget reference, namespace, and field mapping. Agentforce output uses an Apex-based type; MCP tool output uses result wrapper plus payload object-based types. Check custom Lightning type and `@apexClassType` references against the package namespace. |
+| LightningTypeBundle | `main/default/lightningTypes/<typeName>/schema.json` and optional `renderer.json` | For HXL output, confirm renderer at the type root, widget reference, namespace, and field mapping. Agentforce output uses an Apex-based type; MCP tool output uses object-based Lightning types with mapping that matches the tool response. Check custom Lightning type and `@apexClassType` references against the package namespace. |
 | UiWidgetBundle | `main/default/uiWidgets/<widgetName>/<widgetName>.json`, `<widgetName>.uiwidget-meta.xml`, and optional `schema.json` | Confirm composition/configuration; require schema for dynamic attributes. Check every renderer attribute against the widget schema. |
 | McpServerDefinition | `main/default/mcpServerDefinitions/<serverName>.mcpServerDefinition-meta.xml` | If present, inspect tool references and HXL `<resources>`/`<uiResource>` wiring. Treat as source/deployable customer setup, not a 2GP component. |
 | External MCP registration | `main/default/externalCredentials/`, `namedCredentials/`, `externalServiceRegistrations/`, and `permissionsets/` | When Agentforce is the MCP client, trace authentication and principal access, endpoint and credential linkage, `ModelContextProtocol` registration, and the actual tool schema. Check each asset's package/source directory. |
@@ -49,9 +49,12 @@ Callable or HTTP Apex bridge, identify it as a separate path and verify a caller
 before attributing the agent's MCP actions to that bridge. Do not record
 secrets or infer a live connection from metadata.
 
-For an HXL MCP tool, trace Apex invocable output → MCP tool's `outputValues` →
-payload Lightning type → result-wrapper Lightning type renderer → widget
-schema/composition → MCP server definition's tool and `uiResource`. Compare
+For an HXL MCP tool, trace Apex invocable output → tool response → the
+object-based Lightning type schema and renderer → widget schema/composition →
+MCP server definition's tool and `uiResource`. Where the response wraps the
+payload in `outputValues`, check how the configured type maps that payload;
+don't require separate wrapper and payload types or assume a fixed renderer
+path. Source confirms wiring, not successful rendering. Compare
 each intended action with the server's actual `<tools>` entries; a similar
 older action does not establish the new tool's availability. Match each
 `<uiResource>` exactly to a `<resources>` entry and its Lightning type URI.
@@ -63,7 +66,7 @@ names. A standard server has no partner
 `McpServerDefinition` to find in the project.
 
 For each HXL resource URI, use
-`ui://widget/lightningType/<result-wrapper-CLT-API-name>` with the Lightning
+`ui://widget/lightningType/<renderer-CLT-API-name>` with the rendering Lightning
 type's API name as deployed in that org. Check `sourceApiVersion`, target-org
 support, and the selected global skill's minimum API version before handing
 off a build; a compatible source folder alone is not deployment evidence.
