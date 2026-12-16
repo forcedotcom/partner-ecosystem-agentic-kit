@@ -18,15 +18,15 @@ classification and [channel rollout](channel-rollout.md) for client setup.
 | Slackbot in Lightning Experience | Salesforce-hosted standard or product server | Enable an eligible server. Connect Salesforce and the Slack workspace, map accounts, grant the Lightning Slackbot access required for employees, and configure the server and tool access in Slack. |
 | Slackbot in Lightning Experience | Salesforce-hosted custom server | Package eligible backing actions and provision the Salesforce-hosted custom server after installation. Configure the Slack connection and Lightning access, then authorize the server and tools in Slack. |
 | Slackbot in Lightning Experience | Partner-hosted external server | The partner provides the external endpoint and an MCP-enabled Slack app. The subscriber handles Slack approval, installation, applicable account connection and access, and Lightning enablement. The runtime client remains Slackbot. See [external Slackbot connection](slackbot-external-mcp.md). |
-| Partner-built application | Salesforce-hosted standard or custom server | The partner runs the MCP client and specifies the callback, tool needs, and test request. The subscriber enables the standard server or creates the custom server, links the applicable External Client App, and controls OAuth policies and user access. |
+| Partner-built application | Salesforce-hosted standard or custom server | The partner supplies the MCP client and identifies the tools and validation request. The subscriber enables the standard server or creates the custom server, registers the external agent through the supported client path, and controls OAuth policies and user access. |
 
 For standalone Slackbot, follow the Slack org mapping, server connection, and
-workspace controls in [channel rollout](channel-rollout.md). For Claude and
-ChatGPT, verify the current Salesforce-hosted endpoint, External Client App
-(ECA), OAuth flow, and client-specific requirements. Both the supported
-server choice and the test result depend on the intended identity and
-environment. Refresh channel-specific steps through the approved
-documentation path. [Salesforce client connection guide](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html)
+workspace controls in [channel rollout](channel-rollout.md). For a new
+connection on a supported external client, register the agent in the Headless
+Toolkit App; Salesforce provisions the External Client App (ECA). Use the
+[client-specific connection paths](channel-rollout.md#external-clients-connecting-to-salesforce-hosted-servers)
+for ChatGPT and existing manual ECAs. Both the supported server choice and
+the test result depend on the intended identity and environment.
 
 Verify the selected route against current channel documentation and target-org
 capabilities. A design or setup UI describes the intended path; use org and
@@ -39,21 +39,17 @@ and description; the external client invokes it as the authenticated user.
 Do not confuse this direction with an Agentforce agent consuming an external
 MCP server. [Salesforce Agentforce tool guidance](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/agentforce.html)
 
-For a partner-built MCP client, decide who owns the ECA. A subscriber-owned
-OAuth client can use a local ECA. For partner distribution in managed 2GP,
-Salesforce recommends defining the packageable ECA in the Partner Business
-Org Dev Hub. Check `ExternalClientApplication` and the packageable
-`ExtlClntAppOauthSettings`. Handle secrets and global OAuth settings outside
-package metadata and have the subscriber configure its OAuth policies.
-Verify the callback, scopes, and credential ownership for the chosen client
-and test environment. [Salesforce 2GP component reference](https://help.salesforce.com/s/articleView?id=adding_package_components.htm&language=en_US&type=5)
-· [Salesforce ECA setup for MCP](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html)
+For a partner-built client, distinguish a new Salesforce-hosted MCP
+connection from a direct Salesforce API integration. Do not use a manually
+created or packaged ECA as a substitute for agent registration on the
+hosted-MCP path. For a direct API integration that needs an ECA, route the
+packageability, credential ownership, and subscriber OAuth policy decisions
+to Packaging and Distribution and Security Readiness as applicable.
 
 For development and testing, route scratch org and demo org selection through
-the Development Environment capability. Verify feature and client access in
-the selected org. Follow Salesforce's documented Dev Hub and package path
-when a scratch org needs an ECA. A UI bundle showing setup steps is evidence
-of the proposed journey. Use actual org and client results to verify
+the Development Environment capability. Verify feature, agent registration,
+and client access in the selected org. A UI bundle showing setup steps is
+evidence of the proposed journey. Use actual org and client results to verify
 availability, permissions, discovery, and invocation.
 
 ## Salesforce-hosted servers for Agentforce

@@ -52,13 +52,18 @@ Current documented scratch preset:
 
 Partner Developer, Partner Enterprise, Developer, and Enterprise scratch editions can use `Einstein1AIPlatform`. Agentforce plus Data 360 should be requested only when required because Data 360 increases provisioning time and requires a PBO-only Partner Support entitlement.
 
-The current packageable Agentforce topic explicitly lists:
+The general Agentforce packaging inventory in the source extract lists:
 
 - Agent Actions — `GenAiFunction`
 - Agent Topics — `GenAiPlugin`
 - Prompt Templates — `GenAiPromptTemplate`
 
 Packaged actions and topics must be in the Agentforce Asset Library.
+
+This inventory does not select the delivery path for a new Employee Agent.
+Use the [new Employee Agent delivery guidance](employee-agent-distribution.md) and the target
+API version for that decision; a type appearing in a metadata list does not
+mean that the new-build pattern should ship it.
 
 A practitioner implementation also listed `AiAuthoringBundle` and `LightningTypeBundle`, labeled `GenAiPlugin` as Subagents, and recorded Next Gen/Legacy Builder support. Those additional support claims are not established by the linked packageable-Agentforce topic. `AiAuthoringBundle` is documented as metadata available in API 65.0+, but metadata availability alone is not proof of managed-2GP packageability. The skill must check the current packageability source for each exact type.
 

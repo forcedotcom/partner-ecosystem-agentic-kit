@@ -158,8 +158,11 @@ its build instructions or create project-local copies.
 
 - Apex implementation: `platform-apex-generate`; Apex test authoring:
   `platform-apex-test-generate`.
-- External Client App configuration, when needed and approved:
-  `integration-connectivity-connected-app-configure`.
+- External Client App configuration for a separately scoped direct API
+  integration or existing ECA maintenance, when needed and approved:
+  `integration-connectivity-connected-app-configure`. For new hosted MCP
+  connections, use the client-specific registration guidance in
+  `references/channel-rollout.md` instead.
 - For an approved post-install helper, discover the current LWC, Apex, API,
   and test skills needed by the selected implementation. Hand off the chosen
   subscriber setup path and acceptance checks, including partial failure and
