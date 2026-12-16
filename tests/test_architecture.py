@@ -75,6 +75,23 @@ class AdvisorArchitectureTests(unittest.TestCase):
                 links.append(resolved)
         self.assertIn((folder / "references" / "partner-journey.md").resolve(), links)
 
+    def test_headless_journeys_cover_partner_and_subscriber_handoffs(self):
+        folder = ROOT / "skills" / "headless-mcp-advisor" / "references"
+        journeys = (folder / "journey-routing.md").read_text(encoding="utf-8")
+        hosted = (folder / "post-install-custom-mcp-server.md").read_text(encoding="utf-8")
+        external = " ".join((folder / "external-mcp-agentforce-setup.md").read_text(encoding="utf-8").split())
+        for expected in ("External MCP client using an Agentforce capability",
+                         "Agentforce Employee Agent in Lightning Experience",
+                         "Partner-hosted external server"):
+            self.assertIn(expected, journeys)
+        for expected in ("subscriber org", "Lightning web component (LWC)",
+                         "existing server", "replaces the full allowlist",
+                         "leave activation to their review"):
+            self.assertIn(expected, hosted)
+        for expected in ("subscriber supplies any required secrets",
+                         "replaces the", "Agentforce Builder"):
+            self.assertIn(expected, external)
+
     def test_eca_packaging_reference_is_routed_by_packaging_distribution(self):
         capability = next(item for item in self.catalog["capabilities"]
                           if item["id"] == "packaging-distribution")

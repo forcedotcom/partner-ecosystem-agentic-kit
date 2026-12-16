@@ -30,7 +30,7 @@ Sources:
 - [Metadata Components for Data 360 Cheat Sheet](https://developer.salesforce.com/docs/data/data-cloud-dev/guide/component-cheatsheet.html)
 - [Workflow for Data 360 Second-Generation Managed Packages](https://developer.salesforce.com/docs/data/data-cloud-dev/guide/data-cloud-2gp-workflow.html)
 
-Package Visualizer preset:
+Illustrative practitioner preset (verify current support):
 
 ```json
 {
@@ -81,9 +81,9 @@ Because that source can require Partner Community authentication, the future ski
 
 ## 23. Setup Assistant Linked-Source Deep Dive
 
-Full analysis: [Package Visualizer Setup Assistant — ISV Development Environment Deep Dive](setup-assistant-deep-dive.md)
+Full analysis: [ISV Development Environment Deep Dive](setup-assistant-deep-dive.md)
 
-Source type: Current official Salesforce/Slack sources linked from the Package Visualizer Setup Assistant, reconciled with the app implementation and confirmed practitioner rules
+Source type: Current official Salesforce/Slack sources linked from a practitioner setup assistant, reconciled with the app implementation and confirmed practitioner rules
 
 Evidence caveat: Product support, CLI syntax, packageability, allocations, licenses, partner tiers, and program access change over time. The Setup Assistant is a valuable map of the workflow, but each time-sensitive claim must be refreshed from the current source or live org.
 
@@ -101,7 +101,7 @@ The UI's visible cards encode a dependency graph rather than independent tasks:
 8. conditional product-specific environment routes
 9. conditional, three-phase 1GP-to-2GP migration
 
-The preceding **Component Setup and Customization** card is Package Visualizer post-install configuration. Its durable contribution is the automation pattern—idempotent provisioning, least privilege, secret-safe manual boundaries, a read-only connectivity test, then enablement—not an ISV platform prerequisite.
+The preceding **Component Setup and Customization** card is an example of application-specific post-install configuration. Its durable contribution is the automation pattern—idempotent provisioning, least privilege, secret-safe manual boundaries, a read-only connectivity test, then enablement—not an ISV platform prerequisite.
 
 ### Sources that materially corrected or qualified the app
 
@@ -153,7 +153,7 @@ required license and permissions.
 
 ### Product-specific scratch presets
 
-Package Visualizer's current presets are implementation evidence:
+The following presets are practitioner examples, not a current support catalog:
 
 - Agentforce: Partner Developer + `Einstein1AIPlatform` + `einsteinGptSettings.enableEinsteinGptPlatform`
 - Data 360: Partner Developer + `CustomerDataPlatform`, `CustomerDataPlatformLite`, `MarketingUser` + `customerDataPlatformSettings.enableCustomerDataPlatform`

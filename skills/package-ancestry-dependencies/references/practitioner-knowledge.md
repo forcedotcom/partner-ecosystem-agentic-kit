@@ -47,7 +47,7 @@ The documented version format is:
 MAJOR.MINOR.PATCH.BUILD
 ```
 
-The CLI and Package Visualizer display it as:
+The CLI displays it as:
 
 ```text
 major.minor.patch-build
@@ -145,7 +145,7 @@ Dependencies are separate from ancestry:
 - ancestry defines the upgrade lineage within one package;
 - dependencies declare other package versions that this package requires.
 
-Package Visualizer queries `SubscriberPackageVersion.Dependencies` and resolves
+A practitioner implementation queries `SubscriberPackageVersion.Dependencies` and resolves
 each dependent `04t` back to version details. The future skill should:
 
 - inspect dependencies before version creation;

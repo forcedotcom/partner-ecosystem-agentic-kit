@@ -264,7 +264,7 @@ The interview statement "if they choose another org as their PBO (for example, a
 
 ### PBO heuristic correction
 
-Package Visualizer's `isPboOrg()` requires both LMA availability and `EnvironmentHubMember` availability. The confirmed practitioner rule for this skill is narrower:
+An earlier implementation of `isPboOrg()` required both LMA availability and `EnvironmentHubMember` availability. The confirmed practitioner rule for this skill is narrower:
 
 - A successful describe of `EnvironmentHubMember` is sufficient as the API-level PBO check.
 - Do not require LMA to be installed for that check.
@@ -299,7 +299,7 @@ The Partner Community join topic recommends using a separate partner username ev
 3. Actual org lifecycle status and expiration evidence.
 4. PBO org ID and the authenticated Dev Hub alias used by the team.
 
-Do not infer that the org is Active merely because `TrialExpirationDate` is null. Package Visualizer makes that inference in its display; the advisor must inspect the actual status from Company Information or partner-supplied Partner Console evidence.
+Do not infer that the org is Active merely because `TrialExpirationDate` is null. A historical implementation made that inference; the advisor must inspect the actual status from Company Information or partner-supplied Partner Console evidence.
 
 ## Step 2 — Enable Dev Hub and Managed 2GP
 

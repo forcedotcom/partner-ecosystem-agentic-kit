@@ -90,12 +90,11 @@ Ask only for information that changes the choice:
   [Metadata Coverage Report](https://developer.salesforce.com/docs/success/metadata-coverage-report/references/coverage-report/metadata-coverage-report.html)
   does not mark `McpServerDefinition` for 2GP. This is distinct from a packageable *external server
   registration* for Agentforce MCP In.
-- For an external Claude or ChatGPT client connecting to a Salesforce hosted
-  server, check the [client connection guide](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html)
-  for the current External Client App, OAuth, server URL, and client setup.
-  A Connected App is not the documented MCP authentication mechanism. Use
-  `channel-rollout.md` for the distinct Slackbot connection path and for
-  channel-by-channel validation.
+- For an external client connecting to a Salesforce-hosted server, use
+  [channel rollout](channel-rollout.md#external-clients-connecting-to-salesforce-hosted-servers).
+  New connections for supported clients use Headless Toolkit App agent
+  registration, which provisions the ECA. ChatGPT and Slackbot have
+  separate setup paths; a deprecated manual ECA is not a new-connection recipe.
 - For MCP In, check the [Agentforce external MCP registration packaging guide](https://developer.salesforce.com/docs/platform/pkg2-dev/guide/dev2gp-package-mcp-agentforce.html).
   It lists ExternalCredential, ExternalServiceRegistration, NamedCredential,
   and PermissionSet as packageable metadata, while MCP tool actions and
@@ -114,11 +113,14 @@ Ask only for information that changes the choice:
   access, sharing, CRUD/FLS, governor limits, and returned data. Recheck the
   current guide before treating the Agentforce and hosted MCP requirements as
   identical.
-- `@JsonAccess(serializable='always' deserializable='always')` is specifically
-  documented for Apex classes used by [Apex-based custom Lightning types](https://developer.salesforce.com/docs/platform/lightning-types/guide/lightning-types-apex.html)
-  in Agentforce, along with top-level global classes and `@AuraEnabled` fields.
-  Do not present it as a blanket prerequisite for every MCP Apex Action. Check
-  the exact serialization and rendering path.
+- Check `@JsonAccess` on both complex input/output wrappers in the documented
+  [managed Apex for Agentforce path](https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-manpkgs-agent.html).
+  For HXL on an Agentforce action, also check the concrete classes referenced
+  by the [Apex-based custom Lightning type](https://developer.salesforce.com/docs/platform/lightning-types/guide/lightning-types-apex.html)
+  for the required serialization, visibility, and field annotations. For an
+  MCP tool rendering path, inspect the selected object-based Lightning type
+  and any Apex classes it references, and verify payload and widget output
+  separately. Do not apply one path's rules to every MCP Apex Action.
 - [HXL widgets](https://developer.salesforce.com/docs/platform/hxl/guide/hxl-rich-ui.html)
   are documented for Agentforce Employee agent in Lightning Experience and
   MCP channels in Slackbot, Claude, and ChatGPT. A widget bundle has a required
@@ -128,10 +130,15 @@ Ask only for information that changes the choice:
   and preview in the [Playground](https://developer.salesforce.com/docs/platform/hxl/guide/playground.html).
 - For Agentforce action output, the documented HXL path uses an Apex-based
   custom Lightning type and direct widget attribute mapping. For an Apex
-  invocable action exposed as a Salesforce hosted MCP tool, it uses two
-  object-based custom Lightning types: a result wrapper and a payload type.
-  The wrapper maps nested `outputValues` into the widget's flat attributes.
-  Route these to the two distinct global coordinator skills in the main skill.
+  invocable action exposed as a Salesforce-hosted MCP tool, use the documented
+  object-based Lightning type path with nested mapping. The current HXL guide
+  shows one object-based type referencing Apex data; an [earlier worked example](https://developer.salesforce.com/blogs/2026/10/building-interactive-ui-with-hxl)
+  splits the result envelope and payload across two types. Don't prescribe a
+  fixed count or assume `outputValues` is the renderer's root. Use the current
+  instructions for the target release, match the renderer paths to the tool's
+  actual response and configured type schema, and validate the widget in the
+  intended MCP client separately from the tool call. Route Agentforce and MCP
+  rendering to the distinct global coordinator skills named in the main skill.
 - For an HXL widget on an MCP channel, [Setup creates/selects the custom server and adds the Apex action](https://developer.salesforce.com/docs/platform/hxl/guide/hxl-mcp-server.html).
   Current documentation then requires retrieving its metadata, adding a
   widget resource and matching tool `uiResource`, deploying it, and activating

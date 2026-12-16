@@ -66,7 +66,7 @@ CLI, extension, Node, plugin, API-version, and Code Analyzer-version guidance is
 
 ### Scratch definition integration
 
-Package Visualizer's embedded product cards apply a template to `scratchDefFileBuildCard`. The template:
+A practitioner scratch-definition helper applies a product template. The template:
 
 - starts with the shared default `EnableSetPasswordInApi` feature;
 - sets an edition;
@@ -218,7 +218,7 @@ The Partner Community permissions are operationally distinct:
 
 ## Source extract: packaging-lifecycle-deep-dive.md, lines 535–706
 
-## Package Visualizer implementation trace
+## Practitioner implementation trace
 
 ### Setup Assistant
 
@@ -270,7 +270,7 @@ The app's version-detail screen still renders the legacy
 
 ### Version-create request observability
 
-Package Visualizer models these request stages:
+One implementation models these request stages:
 
 ```text
 Queued
@@ -297,49 +297,29 @@ It exposes:
 This is a strong model for the future skill: a build command is asynchronous
 work with an evidence trail, not a single Boolean success.
 
-## Read-only `PkgViz` evidence
+## Practitioner observations and illustrative release example
 
-The authorized org query confirmed:
+Historical read-only assessment showed that create requests can succeed with
+skipped validation, and asynchronous validation can end in success or error.
+Inspect each request and version rather than inferring validation or release
+readiness from the request mode or an org-wide count.
 
-- Alias `PkgViz` targets the production Enterprise Edition org named
-  `Ronit Nuguru (Salesforce PBO)`.
-- `Package2` contained 38 non-deprecated package identities: 31 Managed and
-  7 Unlocked; 3 managed identities were flagged as Data Cloud packages.
-- `Package2Version` contained 731 non-deprecated versions: 520 Released and
-  211 unreleased candidates.
-- Eleven version records showed skipped validation and five showed asynchronous
-  validation.
-- `Package2VersionCreateRequest` contained 1,125 requests: 731 Success and
-  394 Error.
-- Eleven successful requests used skipped validation. Async validation appeared
-  in both Success and Error states, confirming that async is not success by
-  definition.
-
-These counts are point-in-time evidence, not expected entitlements or quality
-targets.
-
-### Concrete Package Visualizer release example
-
-The project file currently contains:
+The following synthetic example illustrates a new version line and its released
+ancestor. It does not describe an actual package or org:
 
 ```json
 {
-  "package": "Package Visualizer",
-  "versionName": "Version 9.26",
-  "versionNumber": "9.26.0.NEXT",
-  "ancestorVersion": "9.25.0"
+  "package": "ExamplePartnerPackage",
+  "versionName": "Version 2.1",
+  "versionNumber": "2.1.0.NEXT",
+  "ancestorVersion": "2.0.0"
 }
 ```
 
-The live org shows:
-
-- seven `9.25.0` candidates;
-- builds 1–6 unreleased;
-- build 7 Released;
-- `9.26.0-1` Released with the released `9.25.0-7` `04t` as its ancestor.
-
-This is the reference example for teaching candidate-build iteration, release
-selection, alias mapping, and linear ancestry.
+For example, `2.0.0-1` may remain unreleased while `2.0.0-3` is
+promoted. A released `2.1.0-1` can then reference that promoted `04t` as its
+ancestor. Verify candidate-build identity, release state, alias mapping, and
+ancestry in the target org.
 
 ### Error-sample lesson
 
@@ -358,7 +338,7 @@ Derived troubleshooting rule:
 
 The cross-package aggregate result for
 `HasPassedCodeCoverageCheck` did not agree with direct record-level results on
-the current Package Visualizer lineage. Do not use a Boolean aggregate alone as
+one observed package lineage. Do not use a Boolean aggregate alone as
 promotion evidence; retrieve the selected version and request directly and
 verify through the supported package-version report.
 
@@ -395,23 +375,23 @@ verify through the supported package-version report.
 
 ## Source extract: salesforce-source-dossier.md, lines 1558–1741
 
-## 22. Package Visualizer Practitioner Implementation
+## 22. Practitioner Implementation
 
-Source: Read-only review of `/Users/rnuguru/Desktop/POCs/Package Visualizer Master /Package-Visualizer/`
+Source: Read-only review of a partner-supplied Salesforce application
 
 Source type: User-supplied Salesforce application and practitioner implementation
 
-Evidence caveat: The project demonstrates real workflow decisions and failure handling, but it is not an authoritative statement of the current platform contract. Treat hard-coded feature lists, product presets, Trialforce template IDs, package version IDs, object fields, error maps, and org-purpose choices as time-sensitive. When the implementation conflicts with confirmed practitioner guidance or current official documentation, prefer the latter and retain the code only as historical evidence. Do not surface Package Visualizer's template-ID maintenance implementation as an advisor example; the ISV chooses its own mechanism.
+Evidence caveat: The project demonstrates real workflow decisions and failure handling, but it is not an authoritative statement of the current platform contract. Treat hard-coded feature lists, product presets, Trialforce template IDs, package version IDs, object fields, error maps, and org-purpose choices as time-sensitive. When the implementation conflicts with confirmed practitioner guidance or current official documentation, prefer the latter and retain the code only as historical evidence. Do not surface a particular template-ID maintenance implementation as an advisor example; the ISV chooses its own mechanism.
 
 ### Dependency trace
 
 | Entry component | Principal dependencies | Environment knowledge encoded |
 |---|---|---|
-| `orgExpirationCard` | `PackageVisualizerCtrl.getOrgDetails`, `trustInstanceDetail`, Salesforce Trust status API | Organization identity, sandbox/type, trial expiration, primary contact, instance, release, location, maintenance window, and service status |
-| `orgLimitCard` | `orgLimits`, `LimitsController`, `Package2Interface`, optional AI summary modal | Raw REST Limits retrieval, consumption and utilization calculations, search, and capacity interpretation |
-| `scratchDefFileBuildCard` | `Package2Interface.isActiveScratchOrg`, `scratchOrgConfig`, settings/row editors, `scratchBuildModal` | Scratch capability probing; edition versus org shape; features, typed settings, language, country, release, sample data; JSON rendering |
-| `createSignupOrg` | `PackageVisualizerCtrl.isSignupRequest`, `createSignupTrial`, `getSignupCount`, request list/detail components, message channel, custom permission | Capability and permission checks; purpose-first Development/Test/Demo/industry provisioning; edition versus template; request monitoring and error interpretation |
-| `setupAssistant` | `setupGuide`, product-specific setup children, profile/permission lookup, org details, PBO heuristic, Tooling credential services | PBO and 2GP enablement, namespace linking, developer access, CLI/source-control workflow, Security Review readiness, specialist product routing, and manual-versus-automated setup boundaries |
+| Org status UI | Org details service, instance status service, Salesforce Trust status API | Organization identity, sandbox/type, trial expiration, primary contact, instance, release, location, maintenance window, and service status |
+| Limits UI | Limits API service, usage calculations, optional summary | Raw REST Limits retrieval, consumption and utilization calculations, search, and capacity interpretation |
+| Scratch definition UI | Capability probe, settings editors, definition renderer | Scratch capability probing; edition versus org shape; features, typed settings, language, country, release, sample data; JSON rendering |
+| Org provisioning UI | Capability and trial-request services, request list/detail components, message channel, custom permission | Capability and permission checks; purpose-first Development/Test/Demo/industry provisioning; edition versus template; request monitoring and error interpretation |
+| Setup assistant | Product-specific setup, profile/permission lookup, org details, PBO heuristic, Tooling credential services | PBO and 2GP enablement, namespace linking, developer access, CLI/source-control workflow, Security Review readiness, specialist product routing, and manual-versus-automated setup boundaries |
 
 ### Capability-probe pattern
 
