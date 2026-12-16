@@ -36,7 +36,9 @@ Confirm managed 2GP is the intended distribution model if the partner hasn't
 specified it. Keep packaging as the primary decision and consult
 `development-environment` for an unverified PBO or missing namespace setup.
 
-- Strategy and boundaries: `packaging-strategy`.
+- Strategy and boundaries: `packaging-strategy`. For Data 360 distribution,
+  include its data-kit package-boundary finding in the final recommendation,
+  including when the partner changes the target market or tiering.
 - Repository packageability: `packageability-assessment`.
 - PBO, namespace, package identity: `managed-2gp-foundation`.
 - Build and candidate validation: `package-version-validation`.

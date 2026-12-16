@@ -37,7 +37,8 @@ class SkillContractTests(unittest.TestCase):
             report = CONTRACTS.inspect_contract(ROOT / "skills" / entry["id"])
             updated = {"solution-discovery",
                        "package-version-validation", "environment-portfolio",
-                       "scratch-org-shape"}
+                       "scratch-org-shape", "data-360-implementation-advisor",
+                       "packaging-strategy"}
             default_version = "1.0.2" if entry["id"] in updated else "1.0.1"
             expected = version_overrides.get(entry["id"], default_version)
             self.assertEqual(expected, report["skill_version"])

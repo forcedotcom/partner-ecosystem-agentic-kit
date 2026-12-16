@@ -63,7 +63,11 @@ The Data 360 workflow differs from ordinary metadata development:
 
 If the app uses standard Data 360 objects, the current SSOT package can be a required `sfdx-project.json` dependency. The exact dependency ID must be retrieved from the current partner source.
 
-The component cheat sheet shows that some Data 360 metadata supports managed 2GP while other types support only unlocked or 1GP. Check every required metadata type.
+The [Packages and Data Kits guide](https://developer.salesforce.com/docs/data/data-cloud-dev/guide/packages-data-kits.html)
+excludes Data 360 metadata from unlocked packages. Verify each exact component
+and delivery path using the component cheat sheet and its linked coverage
+sources. Support for a related Salesforce Platform component in another package
+type does not make Data 360 metadata packageable in that type.
 
 Persistent Data 360 developer/demo org provisioning is a separate Partner Support path and the app's stated partner-tier availability is time-sensitive.
 
