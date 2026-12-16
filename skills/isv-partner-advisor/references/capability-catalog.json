@@ -60,7 +60,7 @@
     },
     {
       "id": "packaging-distribution",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "role": "capability-router",
       "modes": [
         "ask",
@@ -68,11 +68,14 @@
         "act"
       ],
       "maturity": "candidate-router",
-      "owns": "Packaging, package lifecycle, upgrades, listings, and distribution strategy.",
-      "delegates_execution_to": [],
+      "owns": "Packaging, package lifecycle, upgrades, listings, and distribution strategy. ISV External Client App (ECA) packaging from PBO Dev Hub through an installable managed 2GP beta.",
+      "delegates_execution_to": [
+        "forcedotcom/sf-skills"
+      ],
       "number": 2,
       "title": "Packaging and Distribution Advisor",
       "supporting_capabilities": [
+        "development-environment",
         "platform-constraints",
         "security-readiness",
         "operations-release"

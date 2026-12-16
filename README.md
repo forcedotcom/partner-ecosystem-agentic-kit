@@ -22,6 +22,10 @@ identifier is `isv-partner-advisor`.
 
 ## Usage
 
+**Validation scope:** The ISV Partner Advisor skills are validated only in
+Claude Code and Codex. Other harnesses may be able to use the plugin or skill
+files, but the advisor has not been validated in those harnesses.
+
 Choose your app and install the complete advisor library.
 
 | App | Install | Start using the advisor |
