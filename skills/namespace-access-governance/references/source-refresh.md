@@ -9,6 +9,7 @@ source was reviewed when it was inaccessible.
 Refresh before stating current limits, eligibility, packageability, CLI flags,
 Security Review policy, program tier, or product enablement.
 
-## URLs retained from the selected source extracts
+## Decision sources
 
-- https://developer.
+- [Link a Namespace to a Dev Hub Org](https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-reg-namespace.html) — verify the namespace and the target Dev Hub.
+- [Assign Second-Generation Managed Packaging User Permissions](https://developer.salesforce.com/docs/platform/pkg2-dev/guide/sfdx-pkg-user-permission.html) — check the permission for the exact operation rather than assuming one role covers all operations.

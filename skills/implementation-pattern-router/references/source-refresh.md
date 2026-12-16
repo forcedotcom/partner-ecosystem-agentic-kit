@@ -9,9 +9,7 @@ source was reviewed when it was inaccessible.
 Refresh before stating current limits, eligibility, packageability, CLI flags,
 Security Review policy, program tier, or product enablement.
 
-## URLs retained from the selected source extracts
+## Decision sources
 
-- https://api.
-- https://developer.
-- https://doc
-- https://partner
+- [Package Agentforce Metadata Components](https://developer.salesforce.com/docs/platform/pkg2-dev/guide/dev2gp-packageable-agentforce-md.html) — verify each exact Agentforce metadata type when distribution affects the design.
+- For [Data 360](../../data-360-implementation-advisor/references/source-refresh.md), [Slack](../../slack-implementation-advisor/references/source-refresh.md), or [Tableau Next](../../tableau-next-implementation-advisor/references/source-refresh.md), follow the selected specialist's sources. Do not treat one product's entitlement or packaging rules as another's.

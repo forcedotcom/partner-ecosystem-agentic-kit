@@ -9,6 +9,8 @@ source was reviewed when it was inaccessible.
 Refresh before stating current limits, eligibility, packageability, CLI flags,
 Security Review policy, program tier, or product enablement.
 
-## URLs retained from the selected source extracts
+## Decision sources
 
-- https://developer.
+- [SignupRequest object reference](https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-signuprequest.html) — check status and error fields for template-based requests.
+- [Supported Scratch Org Editions and Allocations](https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-scratch-orgs-editions-and-allocations.html) — verify the edition and current allocation before attributing a failure to capacity.
+- [Considerations for Trialforce Templates](https://developer.salesforce.com/docs/platform/isvforce/guide/trialforce-template-considerations.html) — check the template's constraints before proposing another provisioning attempt.
